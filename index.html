@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Career BD | Scholarship BD — Scholarship, UN, Government & Remote Job Guideline Bangladesh</title>
 <meta name="theme-color" content="#050b24">
-<link rel="manifest" href='data:application/manifest+json,{"name":"STUDY ERA","short_name":"StudyEra","start_url":".","display":"standalone","background_color":"#050b24","theme_color":"#050b24"}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Career BD","short_name":"CareerBD","start_url":".","display":"standalone","background_color":"#050b24","theme_color":"#050b24"}'>
 <style>
 :root{--bg:#050b24;--bg2:#0a1436;--card:#ffffff14;--card2:#101d47;--tx:#f2f6ff;--mut:#a9b8dd;--bd:#ffffff26;--cyan:#22d3ee;--blue:#3b82f6;--pur:#a855f7;--pink:#ec4899;--gold:#facc15;--em:#10b981;--grad:linear-gradient(90deg,#22d3ee,#3b82f6,#a855f7,#ec4899)}
 body.light{--bg:#eef3ff;--bg2:#dbe7ff;--card:#ffffffcc;--card2:#fff;--tx:#0b1b3f;--mut:#52658c;--bd:#b9c9ec}
@@ -286,7 +286,7 @@ label.chk{display:flex;gap:9px;align-items:flex-start;padding:8px 0;line-height:
 @media(max-width:560px){.hsearch{flex-basis:104px;max-width:104px}.hsearch:focus-within{flex-basis:150px;max-width:150px}.nb-label{font-size:10.5px}.notifbtn{padding:6px 8px}}
 </style>
 <style id="se-fly-style">
-/* ===== v1.0 home redesign: big smart app-style (original STUDY ERA branding) ===== */
+/* ===== v1.0 home redesign: big smart app-style (original Career BD branding) ===== */
 :root{--se-red:#b3122e;--se-red2:#7f0d24}
 body{padding-bottom:92px!important;font-size:17px}
 header{flex-wrap:nowrap!important;padding:10px 12px!important;gap:8px;background:linear-gradient(90deg,#8f0f2a,#c2183a 55%,#8f0f2a)!important;border-bottom:0!important;box-shadow:0 8px 26px #0007}
@@ -390,7 +390,7 @@ body:not(.light) .dr-profile{background:linear-gradient(180deg,#c2183a22,transpa
 </head><body>
 <header>
 <button class="hbtn" id="burger" aria-label="Menu">☰</button>
-<button class="logo" onclick="go('home')"><span class="cap">🎓</span><span><b>STUDY ERA</b><small>LEARN • GROW • ACHIEVE</small></span></button>
+<button class="logo" onclick="go('home')"><span class="cap">🎓</span><span><b>Career BD</b><small>STUDY ERA • LEARN • GROW • ACHIEVE</small></span></button>
 <nav class="top" id="topnav"></nav>
 <div class="hsearch" title="খুঁজুন / Search"><span class="hs-ic" aria-hidden="true">🔍</span><input id="headSearch" placeholder="খুঁজুন…" aria-label="খুঁজুন / Search"></div>
 <button class="hbtn notifbtn" id="notifBtn" aria-label="নোটিফিকেশন / Notifications" title="নোটিফিকেশন / Notifications"><span aria-hidden="true">🔔</span><span class="nb-label">নোটিফিকেশন</span><span class="nb-badge hidden" id="notifBadge">0</span></button>
@@ -481,7 +481,7 @@ function card(d){const mi=matchInfo(d);const dl=daysLeft(d),th=THUMBS[d.cat]||TH
  <button class="iconbtn" onclick="toggleSave('${d.id}')" aria-label="Save">${saved.has(d.id)?'❤️':'🤍'}</button>
  <button class="iconbtn" onclick="shareItem('${d.id}')" aria-label="Share">↗️</button>${alertBtn(d)}</div></div></article>`}
 function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);save('se_saved',[...saved]);render()}
-function shareItem(id){const d=byId(id),txt='STUDY ERA: '+d.n+'\n'+d.url;
+function shareItem(id){const d=byId(id),txt='Career BD: '+d.n+'\n'+d.url;
  if(navigator.share)navigator.share({title:d.n,text:txt,url:d.url}).catch(()=>{});else copyText(txt)}
 function copyText(txt,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='✅ Copied!';setTimeout(()=>btn.textContent=o,1800)}};
  if(navigator.clipboard&&window.isSecureContext!==false)navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));else fallbackCopy(txt,done)}
@@ -490,7 +490,7 @@ function fallbackCopy(txt,done){const ta=document.createElement('textarea');ta.v
 /* Master Prompt engine */
 function promptText(d,kind){
  const prof=`শিক্ষা: ${profile.edu||'[আমার শিক্ষা]'}, বিষয়: ${profile.subject||'[বিষয়]'}, বয়স: ${profile.age||'[বয়স]'}, জাতীয়তা: বাংলাদেশি, দক্ষতা: ${profile.skills||'[দক্ষতা]'}, অভিজ্ঞতা: ${profile.exp||'[অভিজ্ঞতা]'}, ভাষা: ${profile.lang||'[ভাষা]'}, লক্ষ্য: ${profile.goal||'[লক্ষ্য]'}`;
- const head=`Act as my professional Career Counselor, Scholarship Advisor, International Opportunity Researcher, Eligibility Analyst and Application Preparation Assistant.\n\nI found this opportunity through STUDY ERA.\n\nOPPORTUNITY:\nTitle: ${d.n}\nCountry/Location: ${d.c||''}\nCategory: ${d.cat}\nDeadline: ${d.dlt||d.dl||'অফিসিয়াল সাইটে যাচাই করুন'}\nOfficial link: ${d.url}\nBenefits/Coverage (published): ${d.cov||''}\nEligibility (published): ${d.el||''}\nRequired documents (published): ${d.doc||''}\n\nMY PROFILE:\n${prof}\n`;
+ const head=`Act as my professional Career Counselor, Scholarship Advisor, International Opportunity Researcher, Eligibility Analyst and Application Preparation Assistant.\n\nI found this opportunity through Career BD.\n\nOPPORTUNITY:\nTitle: ${d.n}\nCountry/Location: ${d.c||''}\nCategory: ${d.cat}\nDeadline: ${d.dlt||d.dl||'অফিসিয়াল সাইটে যাচাই করুন'}\nOfficial link: ${d.url}\nBenefits/Coverage (published): ${d.cov||''}\nEligibility (published): ${d.el||''}\nRequired documents (published): ${d.doc||''}\n\nMY PROFILE:\n${prof}\n`;
  const tasks={
  short:`\nTASK (ছোট ও সহজ): সহজ বাংলায় সংক্ষেপে বলুন — ১) এটা কী, ২) আমি যোগ্য কিনা (শর্ত মিলিয়ে), ৩) কী কী ডকুমেন্ট লাগবে, ৪) ধাপে ধাপে কীভাবে আবেদন করব, ৫) অফিসিয়াল লিংক যাচাই করে deadline বলুন, ৬) সতর্কতা। তথ্য বানাবেন না, গ্যারান্টি দেবেন না, password/OTP চাইবেন না।`,
  full:`\nTASK: Analyze A to Z in clear simple Bengali (English terms where needed): 1) Overview — what it is, organization, purpose. 2) Source verification — check official link if internet access; distinguish verified vs unverified; never invent. 3) Eligibility — compare each requirement with my profile; meets/missing/needs verification; never guarantee eligibility. 4) Details — responsibilities/study, skills, location, published benefits only; do not guess salary. 5) Documents checklist — why, how to prepare, format, mistakes. 6) Application A-to-Z step by step via official portal only. 7) Form guidance field by field with truthful answers; ask missing info; never request password/OTP. 8) CV & cover letter drafts in professional English, explained in Bengali, real qualifications only. 9) If scholarship: tuition/living/duration/SOP/recommendation/timeline/visa from official sources. 10) If govt/overseas job: authority, portal, stages, verified fees, fraud signs; no selection/visa promise. 11) Preparation strategy: today, before deadline, missing skills, alternatives. 12) Interview practice one question at a time. 13) Fraud & safety check. 14) Final eligibility table (Requirement | My Profile | Status | Explanation | Next Action). 15) Final action checklist with official link and deadline/timezone if verified.\nRULES: Simple Bengali. No invented information. No acceptance guarantee. Do not apply/submit/pay/share personal info without my explicit approval. Ask one question at a time. Official circular is primary source.`,
@@ -501,7 +501,7 @@ function promptText(d,kind){
  return head+(tasks[kind]||tasks.full)}
 function openPrompt(id,kind){const d=byId(id);if(!d)return;
  $('#psheet').innerHTML=`<div class="row" style="margin:0"><h3 style="flex:1;margin:0">🤖 AI দিয়ে পুরো সুযোগটি বুঝুন</h3><button class="iconbtn" onclick="closeModal('pmodal')">✕</button></div>
- <p class="meta">${esc(d.n)} — ${L('নিচের Prompt copy করে ChatGPT / Gemini / Muse-এ paste করুন। STUDY ERA কোনো AI-এর সাথে অফিসিয়ালভাবে যুক্ত নয়।','Copy this prompt into ChatGPT / Gemini / Muse. STUDY ERA is not officially integrated with any AI.')}</p>
+ <p class="meta">${esc(d.n)} — ${L('নিচের Prompt copy করে ChatGPT / Gemini / Muse-এ paste করুন। Career BD কোনো AI-এর সাথে অফিসিয়ালভাবে যুক্ত নয়।','Copy this prompt into ChatGPT / Gemini / Muse. Career BD is not officially integrated with any AI.')}</p>
  <div class="tabs">${[['short','ছোট Prompt ⭐'],['full','Full Master Prompt'],['eligibility','Eligibility'],['cv','CV + Cover Letter'],['interview','Interview']].map(k=>`<button class="${k[0]===kind?'on':''}" onclick="openPrompt('${id}','${k[0]}')">${k[1]}</button>`).join('')}</div>
  <textarea id="promptTxt" readonly style="min-height:${kind==='short'?130:250}px">${esc(promptText(d,kind))}</textarea>
  <div class="row"><button class="btn gold" id="copyBtn" onclick="copyText(document.getElementById('promptTxt').value,this)">📋 Copy Master Prompt</button>
@@ -548,7 +548,7 @@ function openDetails(id){const d=byId(id);if(!d)return;const dl=daysLeft(d);
  <li>${L('Confirmation save করে Tracker-এ status আপডেট করুন','Save confirmation and update your Tracker status')}</li></ol></div>
  <div class="panel"><h3>🔗 ${L('অফিসিয়াল সোর্স','Official Source')}</h3><p><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url)}</a></p>
  ${d.adm?`<p>${L('ভর্তি লিংক','Admission link')}: <a href="${esc(d.adm)}" target="_blank" rel="noopener">${esc(d.adm)}</a></p>`:''}
- <p class="meta">${L('STUDY ERA স্বাধীন গাইড প্ল্যাটফর্ম; কোনো প্রতিষ্ঠানের সাথে অফিসিয়াল অংশীদারিত্ব দাবি করা হয় না। Deadline/শর্ত বদলাতে পারে — আবেদনের আগে অফিসিয়াল সাইট যাচাই করুন।','STUDY ERA is an independent guide platform and claims no official partnership. Deadlines/terms can change — verify on the official site before applying.')}</p></div>
+ <p class="meta">${L('Career BD স্বাধীন গাইড প্ল্যাটফর্ম; কোনো প্রতিষ্ঠানের সাথে অফিসিয়াল অংশীদারিত্ব দাবি করা হয় না। Deadline/শর্ত বদলাতে পারে — আবেদনের আগে অফিসিয়াল সাইট যাচাই করুন।','Career BD is an independent guide platform and claims no official partnership. Deadlines/terms can change — verify on the official site before applying.')}</p></div>
  ${rel.length?`<h3>🔁 ${L('সম্পর্কিত সুযোগ','Related Opportunities')}</h3><div class="cards">${rel.map(card).join('')}</div>`:''}`;
  $('#modal').classList.add('open');$('#modal').scrollTop=0}
 /* ---------- Explore / filters ---------- */
@@ -650,7 +650,7 @@ function seLiveHTML(){const cards=[
  <h3>${L('কে কোন সেকশনে এগিয়ে যাচ্ছে','Who is progressing in which section')}</h3>
  <div class="sub">${L('এটি নমুনা (DEMO) কার্ড — আসল user activity server চালু হলে এখানে দেখাবে। সংখ্যাগুলো আসল এন্ট্রি সংখ্যা, ভুয়া live count নয়।','Sample (DEMO) cards — real user activity will show here when the server is live. Numbers are real entry counts, not fake live counts.')}</div>
  <div class="se-cards">${cards.map(c=>`<div class="se-card" style="background:${c[4]}" onclick="go('${c[0]}')" role="button" tabindex="0">
-  <div class="brand">✈ STUDY ERA</div>
+  <div class="brand">✈ Career BD</div>
   <div class="se-ring" style="--p:${Math.min(100,Math.round(c[2]/Math.max(1,allItems().length)*100))}"><div><b>${c[2]}</b><span>${L('এন্ট্রি','entries')}</span></div></div>
   <h4>${c[1]}</h4><p>${c[3]}</p></div>`).join('')}</div>
  <div class="foot"><span style="color:#d8ccff;font-weight:700">👥 ${L('কমিউনিটিতে প্রশ্ন করুন, সহযোগিতা নিন (DEMO)','Ask & collaborate in the community (DEMO)')}</span>
@@ -659,7 +659,7 @@ function heroHTML(){return sliderHTML('homeSlider',homeSlides())+seNoticeHTML()+
 
 function introHTML(){const total=allItems().length;
  return `<div class="intro"><div>
- <span class="badge">✨ STUDY ERA · DEMO · ${L('যাচাই করা তথ্য, অফিসিয়াল লিংকসহ','Verified info, official links')}</span>
+ <span class="badge">✨ Career BD · DEMO · ${L('যাচাই করা তথ্য, অফিসিয়াল লিংকসহ','Verified info, official links')}</span>
  <h1>${L('শেখো, এগিয়ে যাও,','Learn, Grow,')}<br><span class="g">${L('গড়ে তোলো নিজের ভবিষ্যৎ','Achieve Your Future')}</span></h1>
  <p>${L('বাংলাদেশি ও জাতীয় বিশ্ববিদ্যালয়ের শিক্ষার্থী এবং চাকরিপ্রার্থীদের জন্য — পড়াশোনা, স্কলারশিপ, চাকরি, কোর্স, রেজাল্ট আর বিশ্বের সুযোগ একই প্ল্যাটফর্মে, সহজ বাংলায়।','For Bangladeshi & National University students and job seekers — study, scholarships, jobs, courses, results and global opportunities in one platform, in simple Bengali.')}</p>
  <div class="searchbar"><input id="heroSearch" placeholder="${L('স্কলারশিপ, চাকরি, দেশ খুঁজুন…','Search scholarships, jobs, countries…')}">
@@ -708,7 +708,7 @@ function homeHTML(){const soon=allItems().filter(d=>daysLeft(d)!==null&&daysLeft
  <span class="emo">${m[1]}</span>${top?`<span class="prio">⭐ ${L('সবচেয়ে গুরুত্বপূর্ণ','Top Priority')}</span>`:''}<span class="cnt">${cnt?cnt+' '+L('টি','items'):'A-to-Z'}</span>
  <span class="ov"><b>${bn()?(TL[m[0]]||m[3]):(top?'Scholarships — Study at Home & Abroad':m[3])}</b><span>${L(m[5],m[6])} · ${esc(m[8])}</span><span class="expl">${L(EXPL[m[0]][0],EXPL[m[0]][1])}</span><span class="smalltitle">${bn()?m[4]:m[3]}</span><span class="smallsub">${L((SHORT[m[0]]||[])[0]||'', (SHORT[m[0]]||[])[1]||'')}</span></span></button>`}).join('')}</div>
 
- ${introHTML()}<div class="ticker" aria-label="updates"><div>${('<b>✨ STUDY ERA</b> · '+L('যাচাই করা তথ্য','Verified info')+' · 🏆 '+countCat('scholarship')+' '+L('স্কলারশিপ','scholarships')+' · 💻 '+countCat('remote')+' '+L('রিমোট জব','remote jobs')+' · 🏛️ '+countCat('un')+' UN · 🛂 '+countCat('visa')+' '+L('ভিসা গাইড','visa guides')+' · 🧭 A-to-Z '+L('গাইডলাইন','guideline')+' · 🛡️ '+L('অফিসিয়াল লিংক যাচাই করুন','Verify official links')+' &nbsp;&nbsp; ').repeat(2)}</div></div><div class="stats">
+ ${introHTML()}<div class="ticker" aria-label="updates"><div>${('<b>✨ Career BD</b> · '+L('যাচাই করা তথ্য','Verified info')+' · 🏆 '+countCat('scholarship')+' '+L('স্কলারশিপ','scholarships')+' · 💻 '+countCat('remote')+' '+L('রিমোট জব','remote jobs')+' · 🏛️ '+countCat('un')+' UN · 🛂 '+countCat('visa')+' '+L('ভিসা গাইড','visa guides')+' · 🧭 A-to-Z '+L('গাইডলাইন','guideline')+' · 🛡️ '+L('অফিসিয়াল লিংক যাচাই করুন','Verify official links')+' &nbsp;&nbsp; ').repeat(2)}</div></div><div class="stats">
  <div class="stat"><b class="count" data-n="${allItems().length}">0</b><div>${L('যাচাই করা এন্ট্রি','Verified entries')}</div></div>
  <div class="stat"><b class="count" data-n="${countCat('scholarship')}">0</b><div>${L('স্কলারশিপ','Scholarships')}</div></div>
  <div class="stat"><b class="count" data-n="${countCat('remote')+countCat('un')}">0</b><div>${L('রিমোট + UN সুযোগ','Remote + UN')}</div></div>
@@ -737,7 +737,7 @@ function guidePanel(topic){return `<div class="panel" id="azguide"><h3>🧭 ${L(
  <div class="promptmini"><span class="pm-t">🤖 <b>${L('ছোট Copy Prompt','Short Copy Prompt')}</b> — ${L('copy করে ChatGPT/Gemini-তে paste করলেই এই বিষয়ের পুরো গাইড পাবেন','copy & paste into ChatGPT/Gemini for a full guide on this topic')}</span>
  <button class="btn gold" onclick="copyGuidePrompt('${esc(topic)}')">📋 Copy</button>
  <button class="btn ghost" onclick="go('ai')">AI ${L('সহকারী','Assistant')}</button></div></div>`}
-function copyGuidePrompt(topic){const txt=`Act as my professional advisor. Topic: ${topic} (via STUDY ERA).\nআমার প্রোফাইল: শিক্ষা ${profile.edu||'[শিক্ষা]'}, বিষয় ${profile.subject||'[বিষয়]'}, লক্ষ্য ${profile.goal||'[লক্ষ্য]'}।\nTASK: সহজ বাংলায় A-to-Z গাইডলাইন দিন — এটা কী, যোগ্যতা, ডকুমেন্ট, ধাপে ধাপে প্রক্রিয়া, অফিসিয়াল লিংক যাচাই, প্রস্তুতির পরিকল্পনা, ভুল এড়ানো, fraud সতর্কতা, শেষে action checklist। তথ্য বানাবেন না, গ্যারান্টি দেবেন না, password/OTP চাইবেন না, আমার অনুমতি ছাড়া submit/pay করবেন না। অফিসিয়াল সোর্সই প্রধান।`;
+function copyGuidePrompt(topic){const txt=`Act as my professional advisor. Topic: ${topic} (via Career BD).\nআমার প্রোফাইল: শিক্ষা ${profile.edu||'[শিক্ষা]'}, বিষয় ${profile.subject||'[বিষয়]'}, লক্ষ্য ${profile.goal||'[লক্ষ্য]'}।\nTASK: সহজ বাংলায় A-to-Z গাইডলাইন দিন — এটা কী, যোগ্যতা, ডকুমেন্ট, ধাপে ধাপে প্রক্রিয়া, অফিসিয়াল লিংক যাচাই, প্রস্তুতির পরিকল্পনা, ভুল এড়ানো, fraud সতর্কতা, শেষে action checklist। তথ্য বানাবেন না, গ্যারান্টি দেবেন না, password/OTP চাইবেন না, আমার অনুমতি ছাড়া submit/pay করবেন না। অফিসিয়াল সোর্সই প্রধান।`;
  copyText(txt);alert(L('✅ Prompt copy হয়েছে — ChatGPT/Gemini/Muse-এ paste করুন।','✅ Prompt copied — paste into ChatGPT/Gemini/Muse.'))}
 const MODEXPL={
  scholarship:['Fully Funded মানে পড়া, থাকা-খাওয়ার খরচ সরকার/বিশ্ববিদ্যালয় দেবে • IELTS ছাড়াও অনেক সুযোগ • অফিসিয়াল লিংকে আবেদন','Fully Funded means tuition, housing & food are covered • many options without IELTS • apply on official links'],
@@ -836,7 +836,7 @@ function futureHTML(){const steps=['লক্ষ্য ঠিক করুন','
  <div class="grid">${[['🎓','উচ্চশিক্ষা','Higher Education','scholarship'],['💻','স্কিল ডেভেলপমেন্ট','Skill Development','course'],['🚀','উদ্যোক্তা','Entrepreneurship','tools'],['🌍','বিদেশে পড়া','Study Abroad','global']].map(x=>`<button class="mod" onclick="go('${x[3]}')"><span class="scene"><span>${L('লক্ষ্য → পরিকল্পনা','Goal → Plan')}</span><b>${x[0]}</b><i></i></span><b>${L(x[1],x[2])}</b></button>`).join('')}</div>`
  +guidePanel('Future Era — ক্যারিয়ার পরিকল্পনা')}
 function aiHTML(){return modHead('ai')+`<div class="panel"><h3>🤖 AI সহকারী — প্রশ্ন করুন (DEMO)</h3>
- <p class="meta">${L('এটি live AI নয়। এটি STUDY ERA-র আসল ডেটা থেকে খোঁজে এবং যেকোনো AI-এর জন্য Master Prompt তৈরি করে।','This is not live AI. It searches STUDY ERA real data and builds a Master Prompt for any AI.')}</p>
+ <p class="meta">${L('এটি live AI নয়। এটি Career BD-র আসল ডেটা থেকে খোঁজে এবং যেকোনো AI-এর জন্য Master Prompt তৈরি করে।','This is not live AI. It searches Career BD real data and builds a Master Prompt for any AI.')}</p>
  <div class="chatlog" id="chatlog"><div class="msg ai">${L('আসসালামু আলাইকুম! স্কলারশিপ, রিমোট জব, দেশ বা বিষয় লিখুন — যেমন: DAAD, IELTS ছাড়া, remote','Hello! Type a scholarship, remote job, country or subject — e.g. DAAD, no IELTS, remote')}</div></div>
  <div class="searchbar" style="max-width:none"><input id="aiQ" placeholder="${L('প্রশ্ন লিখুন…','Type your question…')}" onkeydown="if(event.key==='Enter')askAI()">
  <button class="btn" onclick="askAI()">${L('জিজ্ঞেস করুন','Ask')}</button></div>
@@ -916,7 +916,7 @@ function calcGPA(){let p=0,c=0;document.querySelectorAll('.gparow').forEach(r=>{
 function buildCV(){profile={...profile,name:$('#cvName').value,edu:$('#cvEdu').value,subject:$('#cvSubj').value,skills:$('#cvSkills').value,exp:$('#cvExp').value,goal:$('#cvGoal').value};save('se_profile',profile);
  $('#cvOut').innerHTML=`<div class="panel" style="background:#fff;color:#111"><h2 style="margin:0">${esc(profile.name||'Your Name')}</h2>
  <p><b>Education:</b> ${esc(profile.edu)}<br><b>Subject:</b> ${esc(profile.subject)}<br><b>Skills:</b> ${esc(profile.skills)}<br><b>Experience:</b> ${esc(profile.exp)}<br><b>Goal:</b> ${esc(profile.goal)}</p>
- <p><small>Generated with STUDY ERA (demo) — verify every line is truthful before sending.</small></p></div>`}
+ <p><small>Generated with Career BD (demo) — verify every line is truthful before sending.</small></p></div>`}
 function addPlan(){const v=$('#planTxt').value.trim();if(!v)return;planner.push([v,$('#planDate').value,false]);save('se_planner',planner);render()}
 function calendarHTML(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
  const dl={};allItems().forEach(d=>{if(d.dl){const dt=new Date(d.dl);if(dt.getFullYear()===y&&dt.getMonth()===m)(dl[dt.getDate()]=dl[dt.getDate()]||[]).push(d.n)}});
@@ -1017,7 +1017,7 @@ function moveSlide(id,d){setSlide(id,slideIdx+d)}
 function startSlider(id){clearInterval(slideTimer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(settings.photoSpeed==='off')return;slideTimer=setInterval(()=>{const el=document.getElementById(id);if(el&&!document.hidden)moveSlide(id,1)},settings.photoSpeed==='medium'?5500:8500)}
 function homeSlides(){const soon=allItems().filter(d=>daysLeft(d)!==null&&daysLeft(d)>=0).sort((x,y)=>daysLeft(x)-daysLeft(y)).slice(0,3);
- const slides=[{img:PHOTOS.hero,alt:'Students celebrating graduation (licensed photo)',tag:'🎓 STUDY ERA',title:L('শেখো, এগিয়ে যাও, গড়ে তোলো নিজের ভবিষ্যৎ','Learn, Grow, Achieve'),sub:L('স্কলারশিপ, চাকরি, কোর্স, রেজাল্ট — সহজ বাংলায় A-to-Z গাইডলাইন','Scholarships, jobs, courses, results — A-to-Z in simple Bengali'),onclick:"go('scholarship')"}];
+ const slides=[{img:PHOTOS.hero,alt:'Students celebrating graduation (licensed photo)',tag:'🎓 Career BD',title:L('শেখো, এগিয়ে যাও, গড়ে তোলো নিজের ভবিষ্যৎ','Learn, Grow, Achieve'),sub:L('স্কলারশিপ, চাকরি, কোর্স, রেজাল্ট — সহজ বাংলায় A-to-Z গাইডলাইন','Scholarships, jobs, courses, results — A-to-Z in simple Bengali'),onclick:"go('scholarship')"}];
  soon.forEach((d,ri)=>slides.push({img:PHOTOS[['schol2','campus2','hero'][ri%3]]||PHOTOS.hero,alt:'Opportunity photo',tag:'⏰ '+L('Deadline','Deadline')+' · '+(d.dlt||''),title:bn()?(d.bn||d.n):d.n,sub:d.c+' · '+daysLeft(d)+L(' দিন বাকি',' days left'),onclick:`openDetails('${d.id}')`}));
  slides.push({img:PHOTOS.remote,alt:'Remote work photo',tag:'💻 Remote Jobs',title:L('ঘরে বসে আন্তর্জাতিক কাজ','International work from home'),sub:countCat('remote')+L('টি যাচাই করা রিমোট সুযোগ',' verified remote opportunities'),onclick:"go('remote')"});
  return slides}
@@ -1145,7 +1145,7 @@ function settingsHTML(){const t=settings.theme||'auto';
  ${row('🛡️','Admin DEMO',L('local prototype','local prototype'),`<button class="btn ghost" onclick="go('admin')">${L('খুলুন','Open')}</button>`)}
  </div>
  <div class="panel"><h3>ℹ️ ${L('সম্পর্কে ও নীতি','About & Policy')}</h3>
- ${row('🎓','STUDY ERA — DEMO','Learn • Grow • Achieve','')}
+ ${row('🎓','Career BD — DEMO','Learn • Grow • Achieve','')}
  ${row('🔒','Privacy',L('তথ্য শুধু নিজের ফোনে (localStorage), server-এ পাঠানো হয় না।','Data stays on your phone (localStorage), never sent to a server.'),'')}
  ${row('📜','Terms',L('গাইড হিসেবে তথ্য; চূড়ান্ত শর্ত অফিসিয়াল সার্কুলারে। কোনো গ্যারান্টি নয়।','Guidance only; final terms in official circulars. Nothing guaranteed.'),'')}
  <p class="meta" style="margin-top:10px">Powered by MD ATIKUL ISLAM · atikul3673@gmail.com</p></div>`}
@@ -1232,7 +1232,7 @@ function profileHTML(){const acc=profile.account,pct=profileCompleteness();
  ${fld('pfLang',L('ভাষা','Languages'),profile.lang,'বাংলা, English…')}
  ${fld('pfGoal',L('লক্ষ্য','Goal'),profile.goal)}
  <h3>🛡️ ${L('Self-verification (নিজের ঘোষণা)','Self-verification (self-declared)')}</h3>
- <p class="meta">${L('এটি শুধু নিজের ঘোষণা — STUDY ERA এখনো server দিয়ে যাচাই করে না, তাই “verified” badge দেওয়া হয় না। ভুয়া তথ্য দেবেন না।','This is only your own declaration — STUDY ERA does not server-verify yet, so no “verified” badge is given. Do not enter false info.')}</p>
+ <p class="meta">${L('এটি শুধু নিজের ঘোষণা — Career BD এখনো server দিয়ে যাচাই করে না, তাই “verified” badge দেওয়া হয় না। ভুয়া তথ্য দেবেন না।','This is only your own declaration — Career BD does not server-verify yet, so no “verified” badge is given. Do not enter false info.')}</p>
  <label class="se-check"><input type="checkbox" id="pfDeclare" ${profile.selfDeclared?'checked':''}><span>${L('আমি ঘোষণা করছি উপরের তথ্য সত্য।','I declare the above information is true.')}</span></label>
  <label class="se-check"><input type="checkbox" id="pfDocs" ${profile.docsReady?'checked':''}><span>${L('আমার সার্টিফিকেট/ডকুমেন্ট প্রস্তুত আছে (কাউকে পাঠাবেন না, শুধু নিজের কাছে রাখুন)।','My certificates/documents are ready (do not send them to anyone, keep them yourself).')}</span></label>
  <button class="btn" style="width:100%" onclick="saveProfileForm()">💾 ${L('Profile Save করুন','Save profile')}</button>
@@ -1252,7 +1252,7 @@ function loginHTML(){const acc=profile.account;
  <button class="btn" onclick="go('dashboard')">📌 Dashboard</button>
  <button class="btn ghost" onclick="go('settings')">⚙️ Settings</button>
  <button class="btn ghost" onclick="logoutDemo()">${L('Logout','Logout')}</button></div></div></div>`;
- return `<div class="loginwrap"><h2 class="sec">🎓 STUDY ERA <span class="g">${loginMode==='login'?'Login':'Register'}</span></h2>
+ return `<div class="loginwrap"><h2 class="sec">🎓 Career BD <span class="g">${loginMode==='login'?'Login':'Register'}</span></h2>
  <div class="notice">⚠️ <b>DEMO:</b> ${L('এটি শুধু demo login — আসল password দেবেন না, যেকোনো নমুনা password দিন। Password save করা হয় না। আসল account/Google/Facebook login পূর্ণাঙ্গ version-এ server ও app setup দিয়ে হবে।','Demo login only — do NOT enter your real password, use any sample password. Passwords are never saved. Real accounts/Google/Facebook login need server + app setup in the full version.')}</div>
  <div class="panel">
  <button class="socialbtn" onclick="socialDemo('Google')"><span style="font-weight:900;color:#ea4335">G</span> Continue with Google</button>
@@ -1271,7 +1271,7 @@ function emailDemo(){const em=($('#liEmail')?.value||'').trim(),pw=$('#liPw')?.v
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||pw.length<4){$('#liMsg').textContent=L('⚠️ সঠিক email ও কমপক্ষে ৪ অক্ষরের নমুনা password দিন।','⚠️ Enter a valid email and a sample password of 4+ characters.');return}
  profile={...profile,name:nm||profile.name||em.split('@')[0],account:{email:em,name:nm||em.split('@')[0],provider:'Email (DEMO)'}};
  save('se_profile',profile);if($('#liPw'))$('#liPw').value='';go('profile')}
-function socialDemo(p){profile={...profile,account:{email:'',name:(profile.name||'STUDY ERA User'),provider:p+' (DEMO)'}};
+function socialDemo(p){profile={...profile,account:{email:'',name:(profile.name||'Career BD User'),provider:p+' (DEMO)'}};
  save('se_profile',profile);alert(L('DEMO: '+p+' login এখন নমুনা — আসল '+p+' login পূর্ণাঙ্গ version-এ server/app setup দিয়ে হবে। কোনো password নেওয়া হয়নি।','DEMO: '+p+' login is a sample — real '+p+' login needs server/app setup in the full version. No password was collected.'));go('dashboard')}
 function logoutDemo(){delete profile.account;save('se_profile',profile);render()}
 /* ---------- Shell ---------- */
@@ -1282,12 +1282,12 @@ function drawerHTML(){
  const sec=t=>`<div class="dr-sec">${t}</div>`;
  const initials=acc?esc((acc.name||'S').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()):'🎓';
  const profileCard=acc
-  ?`<div class="dr-profile"><div class="dr-ava">${initials}<i></i></div><div class="dr-pinfo"><b>${esc(acc.name||profile.name||'STUDY ERA User')}</b><span>${esc(acc.email||acc.provider||'')}</span><span>${esc(acc.provider||'')} · DEMO</span><div class="se-profbar"><i style="width:${profileCompleteness()}%"></i></div><span>${profileCompleteness()}% ${L('profile সম্পূর্ণ','profile complete')}</span></div></div>`
+  ?`<div class="dr-profile"><div class="dr-ava">${initials}<i></i></div><div class="dr-pinfo"><b>${esc(acc.name||profile.name||'Career BD User')}</b><span>${esc(acc.email||acc.provider||'')}</span><span>${esc(acc.provider||'')} · DEMO</span><div class="se-profbar"><i style="width:${profileCompleteness()}%"></i></div><span>${profileCompleteness()}% ${L('profile সম্পূর্ণ','profile complete')}</span></div></div>`
   :`<div class="dr-profile"><div class="dr-ava">🎓</div><div class="dr-pinfo"><b>${L('স্বাগতম!','Welcome!')}</b><span>${L('Login করলে profile এখানে দেখাবে','Login to see your profile here')}</span></div></div>
     <div class="dr-auth"><button onclick="loginMode='login';go('login')">Login</button><button onclick="loginMode='register';go('login')">Sign up</button></div>`;
  const mods=MODS.map(m=>item(m[0],m[1],m[4],m[3])).join('');
  const alertsN=deadlineAlerts().length;
- return `<div class="dr-head"><span class="cap">🎓</span><div><b>STUDY ERA</b><small>LEARN • GROW • ACHIEVE</small></div><button class="dr-x" aria-label="Close" onclick="document.getElementById('drawer').classList.remove('open')">✕</button></div>`
+ return `<div class="dr-head"><span class="cap">🎓</span><div><b>Career BD</b><small>STUDY ERA • LEARN • GROW • ACHIEVE</small></div><button class="dr-x" aria-label="Close" onclick="document.getElementById('drawer').classList.remove('open')">✕</button></div>`
  +profileCard
  +sec(L('মূল','Main'))
  +item('home','🏠','হোম','Home')
@@ -1359,7 +1359,7 @@ function render(){
  startSlider(view==='home'?'homeSlider':'modSlider');initTileSlides();
  document.querySelectorAll('.count').forEach(el=>{const target=+el.dataset.n;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target;return}
   let cur=0;const step=Math.max(1,Math.round(target/40));const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}el.textContent=cur},28)});
- $('#foot').innerHTML=`<div class="foot-in"><div><b style="font-size:19px">🎓 STUDY ERA</b>
+ $('#foot').innerHTML=`<div class="foot-in"><div><b style="font-size:19px">🎓 Career BD</b>
  <p>Learn • Grow • Achieve<br>${L('Your Complete Education, Career & Future Opportunity Platform. স্বাধীন গাইড প্ল্যাটফর্ম — কোনো প্রতিষ্ঠানের অফিসিয়াল অংশীদারিত্ব দাবি করা হয় না। আবেদনের আগে অফিসিয়াল সাইট যাচাই করুন।','Your Complete Education, Career & Future Opportunity Platform. Independent guide platform — no official partnership claimed. Verify official sites before applying.')}</p></div>
  <div><b>Era</b>${MODS.slice(0,6).map(m=>`<button onclick="go('${m[0]}')">${m[1]} ${m[3]}</button>`).join('')}</div>
  <div><b>${L('আরও','More')}</b>${MODS.slice(6).map(m=>`<button onclick="go('${m[0]}')">${m[1]} ${m[3]}</button>`).join('')}</div>
@@ -1367,7 +1367,7 @@ function render(){
  <button onclick="alert('${L('Terms: তথ্য গাইড হিসেবে; চূড়ান্ত শর্ত অফিসিয়াল সার্কুলারে। কোনো গ্যারান্টি দেওয়া হয় না।','Terms: guidance only; final terms are in official circulars. Nothing is guaranteed.')}')">Terms</button>
  <button onclick="go('community')">${L('যোগাযোগ / Community','Contact / Community')}</button>
  <p class="meta">Social: ${L('ভবিষ্যতে যোগ হবে','coming in future')}</p></div></div>
- <p style="max-width:1240px;margin:18px auto 0;font-size:12px">Powered by MD ATIKUL ISLAM · atikul3673@gmail.com · STUDY ERA DEMO</p>`}
+ <p style="max-width:1240px;margin:18px auto 0;font-size:12px">Powered by MD ATIKUL ISLAM · atikul3673@gmail.com · Career BD DEMO</p>`}
 $('#burger').onclick=()=>$('#drawer').classList.toggle('open');
 $('#dotsBtn').onclick=()=>{const m=$('#dotsMenu');m.classList.toggle('hidden');
  m.innerHTML=[['👤 '+L('আমার প্রোফাইল','My Profile'),"go('profile')"],['⭐ Recommendations',"go('rec')"],['❤️ '+L('Save করা','Saved'),"go('dashboard')"],
