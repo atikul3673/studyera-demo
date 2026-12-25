@@ -1064,6 +1064,11 @@ function privateCatHTML(key){const db=BD_PRIVATE_DB.find(x=>x.id===key)||BD_PRIV
  <tr><th>${L('বেতন','Salary')}</th><td>${esc(circ?circ.salary:'—')}</td></tr>
  <tr><th>Deadline</th><td><b>${esc(circ?circ.deadline:'—')}</b></td></tr>
  <tr><th>${L('শর্ত / আবেদন','Requirements')}</th><td>${esc(circ?circ.req:'—')}</td></tr>
+ <tr><th>${L('চলছে কিনা','Status')}</th><td><b>${esc((EXTRA[g[0]]||{}).status||'—')}</b></td></tr>
+ <tr><th>${L('উচ্চতা','Height')}</th><td>${esc((EXTRA[g[0]]||{}).h||'—')}</td></tr>
+ <tr><th>${L('বুকের মাপ','Chest')}</th><td>${esc((EXTRA[g[0]]||{}).chest||'—')}</td></tr>
+ <tr><th>${L('অভিজ্ঞতা','Experience')}</th><td>${esc((EXTRA[g[0]]||{}).exp||'—')}</td></tr>
+ <tr><th>${L('পরের বিজ্ঞপ্তি কবে','Next circular')}</th><td>${esc((EXTRA[g[0]]||{}).next||'—')}</td></tr>
  <tr><th>🔎 ${L('তথ্যের উৎস','Source')}</th><td>${db.sources.map(x=>`<b>${esc(x[0])}</b><br><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[1])}</a>`).join('<br>')}${circ?'<br>'+esc(circ.src)+'<br>যাচাই: '+esc(circ.date):''}</td></tr></table>
  <div class="row" style="margin-top:13px">${db.sources.slice(0,2).map(x=>`<a class="btn em" style="text-decoration:none" href="${esc(x[1])}" target="_blank" rel="noopener">✅ ${esc(x[0])} ↗</a>`).join('')}
  <button class="btn gold" onclick="copyGuidePrompt('${L(db.bn,db.en)} — বেসরকারি চাকরির সার্কুলার বোঝা ও আবেদন')">📋 ${L('সম্পূর্ণ গাইড কপি (AI-কে দিন)','Copy Full Guide (give to AI)')}</button>
@@ -1445,17 +1450,35 @@ const UNITCIRC={
 'আনসার ও VDP':{post:'বর্তমানে চলমান ব্যাটালিয়ন সিপাহী সার্কুলার নেই (২৬ ডিসেম্বর ২০২৬ যাচাই)',vacancy:'—',salary:'গ্রেড অনুযায়ী জাতীয় স্কেল + ভাতা',edu:'SSC পাস (সর্বশেষ ধারা)',age:'১৮–২২ (সর্বশেষ ধারা)',deadline:'নতুন বিজ্ঞপ্তি ansar.gov.bd-এ আসবে',req:'উচ্চতা পুরুষ ≥৫\'৬" (সর্বশেষ ধারা)। শুধু অফিসিয়াল সাইটে আবেদন।',src:'ansar.gov.bd'},
 'কোস্ট গার্ড':{post:'বর্তমানে চলমান আবেদন নেই; বেসামরিক ৩৮ পদের পরীক্ষা ২৫–২৮ ডিসেম্বর ২০২৬',vacancy:'সর্বশেষ বেসামরিক ৩৮ (৭ ক্যাটাগরি, গ্রেড ১৩–২০)',salary:'গ্রেড ১৩–২০ জাতীয় স্কেল',edu:'পদভেদে স্নাতক/সংশ্লিষ্ট যোগ্যতা',age:'সাধারণত ১৮–৩২',deadline:'সর্বশেষ আবেদন শেষ ৩১ অক্টোবর ২০২৬',req:'আবেদন jobs.coastguard.gov.bd। নাবিক/ইউনিফর্মধারী নিয়োগ আলাদা বিজ্ঞপ্তিতে আসে।',src:'coastguard.gov.bd'},
 'পুলিশ':{post:'ক্যাডেট সাব-ইন্সপেক্টর (নিরস্ত্র) ২০২৬',vacancy:'প্রয়োজন অনুযায়ী',salary:'গ্রেড-১০: ৳৩২,০০০–৭৭,৩০০',edu:'স্নাতক + ৩ সপ্তাহের কম্পিউটার প্রশিক্ষণ',age:'১৯–২৭ (১ সেপ্টেম্বর ২০২৬)',deadline:'২৬ ডিসেম্বর ২০২৬ রাত ১১:৫৯ (আজ শেষ)',req:'আবেদন police.teletalk.com.bd, PET ফি ৳৯৮। অবিবাহিত, উচ্চতা পুরুষ ৫\'৬"/নারী ৫\'৪", দৃষ্টি ৬/৬।',src:'police.teletalk.com.bd'}};
-function circTable(c){if(!c)return'';const r=(k,v)=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`;
- return `<table>${r('পদ',c.post)}${r('শূন্য পদ',c.vacancy)}${r('বেতন',c.salary)}${r('যোগ্যতা / শিক্ষা',c.edu)}${r('বয়স',c.age)}${r('Deadline',c.deadline)}${r('শর্ত / আবেদন',c.req)}<tr><th>🔎 তথ্যের উৎস</th><td><b>${esc(c.src)}</b><br>যাচাই: ${esc(c.date||'২৬ ডিসেম্বর ২০২৬')}</td></tr></table>`}
+
+const EXTRA={
+police:{h:'পুরুষ ৫\'৬", নারী ৫\'৪"',chest:'পুরুষ ৩২" স্বাভাবিক / ৩৪" ফুলিয়ে; নারী প্রযোজ্য নয়',exp:'চাকরির অভিজ্ঞতা লাগে না; কম্পিউটার প্রশিক্ষণ লাগবে',status:'✅ চলছে — আজ ২৬ ডিসেম্বর ২০২৬ শেষ দিন',next:'কনস্টেবল বিজ্ঞপ্তি সাধারণত বছরে ১ বার'},
+army:{h:'পুরুষ ≥৫\'৫", নারী ≥৫\'১" (ক্ষুদ্র নৃগোষ্ঠী ১" কম)',chest:'বয়স/উচ্চতা অনুযায়ী ওজন; বুকের মাপ মেডিকেলে মাপা হয়',exp:'GD-তে লাগে না; TT-তে ট্রেড কোর্স',status:'✅ চলছে — সৈনিক ৩১ জানুয়ারি ২০২৭ পর্যন্ত',next:'সৈনিক ব্যাচ সাধারণত বছরে ১ বার'},
+bpsc:{h:'প্রযোজ্য নয় (বেসামরিক পদ)',chest:'প্রযোজ্য নয়',exp:'পদভেদে — বেশিরভাগে অভিজ্ঞতা/বিশেষায়িত ডিগ্রি',status:'🟡 আসন্ন — আবেদন শুরু ৩০ ডিসেম্বর ২০২৬',next:'নন-ক্যাডার বিজ্ঞপ্তি বছরে কয়েকবার'},
+bank:{h:'প্রযোজ্য নয়',chest:'প্রযোজ্য নয়',exp:'লাগে না',status:'✅ চলছে — AD ২৭ ডিসেম্বর, Research ১৭ জানুয়ারি ২০২৭',next:'AD বিজ্ঞপ্তি সাধারণত বছরে ১ বার'},
+primary:{h:'প্রযোজ্য নয়',chest:'প্রযোজ্য নয়',exp:'লাগে না',status:'⏸️ চলমান নেই — সর্বশেষ শেষ ২৭ নভেম্বর ২০২৬',next:'পরের বিজ্ঞপ্তি ২০২৭ সালে প্রত্যাশিত (DPE ঘোষণা অনুযায়ী)'},
+railway:{h:'পদভেদে (নিরাপত্তা পদে প্রযোজ্য)',chest:'নিরাপত্তা পদে প্রযোজ্য',exp:'পদভেদে',status:'⏸️ চলমান বড় সার্কুলার নেই (২৬ ডিসেম্বর ২০২৬)',next:'নতুন বিজ্ঞপ্তি railway.gov.bd-এ আসবে'},
+health:{h:'প্রযোজ্য নয়',chest:'প্রযোজ্য নয়',exp:'পদভেদে টাইপিং/ড্রাইভিং দক্ষতা',status:'✅ চলছে — HED ৩১ ডিসেম্বর ২০২৬ পর্যন্ত',next:'DGHS বড় নিয়োগ প্রস্তুতি চলছে (মেডিকেল টেকনোলজিস্ট/ফার্মাসিস্ট)'},
+ministry:{h:'প্রযোজ্য নয়',chest:'প্রযোজ্য নয়',exp:'পদভেদে',status:'🟡 আসন্ন — BPSC আবেদন ৩০ ডিসেম্বর থেকে',next:'মন্ত্রণালয়ভেদে সারা বছর'},
+district:{h:'প্রযোজ্য নয়',chest:'প্রযোজ্য নয়',exp:'পদভেদে',status:'✅ চলছে — যশোর ৩১ ডিসেম্বর ২০২৬ পর্যন্ত',next:'জেলাভেদে সারা বছর'}};
+const UNITEXTRA={
+'সেনাবাহিনী':EXTRA.army,'পুলিশ':EXTRA.police,
+'নৌবাহিনী':{h:'বিজ্ঞপ্তির শারীরিক মান অনুযায়ী',chest:'বিজ্ঞপ্তি অনুযায়ী',exp:'লাগে না',status:'✅ চলছে — ৭ জানুয়ারি ২০২৭ পর্যন্ত',next:'অফিসার ক্যাডেট বছরে ২ ব্যাচ'},
+'বিমানবাহিনী':{h:'পুরুষ ৬৪", নারী GD ৬৩" / অন্যান্য ৬২"',chest:'পুরুষ ৩২", নারী ২৮" (+২" ফুলিয়ে)',exp:'লাগে না',status:'✅ চলছে — ৬ এপ্রিল ২০২৭ পর্যন্ত',next:'BAFA কোর্স বছরে ১ বার'},
+'BGB (বর্ডার গার্ড বাংলাদেশ)':{h:'পুরুষ ≥৫\'৬", নারী ≥৫\'২"',chest:'উচ্চতা অনুযায়ী ওজন',exp:'লাগে না',status:'⏸️ চলমান নেই — সর্বশেষ সেপ্টেম্বর ২০২৬',next:'পরের ব্যাচ ২০২৭ সালে প্রত্যাশিত'},
+'আনসার ও VDP':{h:'পুরুষ ≥৫\'৬"',chest:'উচ্চতা অনুযায়ী ওজন',exp:'লাগে না',status:'⏸️ চলমান নেই (২৬ ডিসেম্বর ২০২৬)',next:'নতুন বিজ্ঞপ্তি ansar.gov.bd-এ'},
+'কোস্ট গার্ড':{h:'ইউনিফর্ম পদে বিজ্ঞপ্তি অনুযায়ী',chest:'ইউনিফর্ম পদে প্রযোজ্য',exp:'বেসামরিক পদে পদভেদে',status:'⏸️ আবেদন শেষ — পরীক্ষা ২৫–২৮ ডিসেম্বর ২০২৬',next:'নতুন বিজ্ঞপ্তি coastguard.gov.bd-এ'}};
+function circTable(c,ex){if(!c)return'';const r=(k,v)=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`;
+ ex=ex||{};return `<table>${r('চলছে কিনা',ex.status||c.status||'অফিসিয়াল সাইটে হালনাগাদ দেখুন')}${r('পদ',c.post)}${r('শূন্য পদ',c.vacancy)}${r('বেতন',c.salary)}${r('যোগ্যতা / শিক্ষা',c.edu)}${r('বয়স',c.age)}${r('Deadline',c.deadline)}${r('উচ্চতা',ex.h||'পদ অনুযায়ী')}${r('বুকের মাপ',ex.chest||'প্রযোজ্য নয়')}${r('অভিজ্ঞতা',ex.exp||'পদভেদে')}${r('শর্ত / আবেদন',c.req)}${r('পরের বিজ্ঞপ্তি কবে',ex.next||'অফিসিয়াল সাইটে ঘোষণা এলে')}<tr><th>🔎 তথ্যের উৎস</th><td><b>${esc(c.src)}</b><br>যাচাই: ${esc(c.date||'২৬ ডিসেম্বর ২০২৬')}</td></tr></table>`}
 function showUnit(cat,idx){const db=BD_GOVT_DB.find(x=>x.id===cat);if(!db||!db.units)return;const u=db.units[idx];const el=document.getElementById('unitDetail');if(!el)return;
- el.innerHTML=`<div class="panel"><h3>${u.icon} ${L(u.bn,u.en)} — বিস্তারিত</h3><p class="sub">${esc(u.info)}</p>${circTable(UNITCIRC[u.bn]||{post:u.bn,vacancy:'অফিসিয়াল সাইটে দেখুন',salary:'জাতীয় স্কেল',edu:'বিজ্ঞপ্তি অনুযায়ী',age:'বিজ্ঞপ্তি অনুযায়ী',deadline:'অফিসিয়াল সাইটে যাচাই করুন',req:'শুধু অফিসিয়াল সাইটে আবেদন করুন',src:u.url})}
+ el.innerHTML=`<div class="panel"><h3>${u.icon} ${L(u.bn,u.en)} — বিস্তারিত</h3><p class="sub">${esc(u.info)}</p>${circTable(UNITCIRC[u.bn]||{post:u.bn,vacancy:'অফিসিয়াল সাইটে দেখুন',salary:'জাতীয় স্কেল',edu:'বিজ্ঞপ্তি অনুযায়ী',age:'বিজ্ঞপ্তি অনুযায়ী',deadline:'অফিসিয়াল সাইটে যাচাই করুন',req:'শুধু অফিসিয়াল সাইটে আবেদন করুন',src:u.url},UNITEXTRA[u.bn])}
  <div class="row" style="margin-top:12px"><a class="btn em" style="text-decoration:none" href="${esc(u.url)}" target="_blank" rel="noopener">✅ অফিসিয়াল সাইটে যান</a><button class="btn ghost" onclick="document.getElementById('unitDetail').innerHTML=''">✕ বন্ধ করুন</button></div></div>`;
  el.scrollIntoView({behavior:'smooth',block:'start'})}
 function govtGrid(){return `<h3 id="govtTypes">🏛️ ${L('সরকারি চাকরির ধরন বেছে নিন','Choose government job type')}</h3>
  <div class="tilegrid govtgrid">${GOVT.map(g=>`<button class="tile" onclick="go('govt-${g[0]}')" aria-label="${g[3]}">${tileImgs(GOVTSETS[g[0]],g[3])}<span class="tint" style="background:linear-gradient(135deg,#14532d,#2563eb)"></span>
  <span class="emo">${g[1]}</span><span class="cnt">${L('অফিসিয়াল','Official')}</span>
  <span class="ov"><b>${L(g[2],g[3])}</b><span class="catrot tilesub" data-mod="jobs">${esc(g[6].split('—')[0].split('।')[0].trim())}</span><span class="catstep">${L('সার্কুলার → যোগ্যতা → আবেদন','Circular → Eligibility → Apply')} →</span></span></button>`).join('')}</div>`}
-function govtHTML(key){const g=GOVT.find(x=>x[0]===key)||GOVT[0];const db=BD_GOVT_DB.find(x=>x.id===g[0])||BD_GOVT_DB[0];const verifyTxt=L('চলমান অফিসিয়াল সার্কুলারে দেখুন — যাচাই করা তথ্য ছাড়া এখানে বানানো হয় না','See the live official circular — nothing invented without verified info');
+function govtHTML(key){const g=GOVT.find(x=>x[0]===key)||GOVT[0];const db=BD_GOVT_DB.find(x=>x.id===g[0])||BD_GOVT_DB[0];const circ=CIRC[g[0]];const verifyTxt=circ?circ.post:'তথ্য হালনাগাদ চলছে';
  const slides=[{img:PHOTOS[(GOVTSETS[g[0]]||['hero'])[0]]||PHOTOS.hero,alt:g[3]+' — Bangladesh govt artwork',tag:g[1]+' '+L('সরকারি চাকরি','Govt Jobs'),title:L(g[2],g[3]),sub:g[6]},
  {img:PHOTOS[(GOVTSETS[g[0]]||['hero'])[1]]||PHOTOS.hero,alt:'Bangladesh govt artwork',tag:'🖼️ '+L('চলমান ছবি','Rotating photos'),title:L(g[2],g[3])+' — '+L('ছবিতে দেখুন, সহজে বুঝুন','see it in pictures, understand easily'),sub:g[6]},
  {img:PHOTOS[(GOVTSETS[g[0]]||['hero'])[2]]||PHOTOS.hero,alt:'Graduation photo',tag:'🧭 A-to-Z',title:L('সার্কুলার → যোগ্যতা → ডকুমেন্ট → আবেদন','Circular → Eligibility → Documents → Apply'),sub:L('শুধু অফিসিয়াল পোর্টালে আবেদন করুন','Apply only on the official portal')}];
