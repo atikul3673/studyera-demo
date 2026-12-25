@@ -1156,10 +1156,18 @@ let loginMode='login';
    Real Facebook/Gmail OAuth + server verification need backend/app setup — DEMO labelled.
    Match % = fulfilled conditions / checkable conditions from the entry's own data + user profile.
    It is guidance only, NOT an admission/selection chance. Unknown conditions shown with ❓. */
-function profileCompleteness(){const f=['name','edu','level','subject','gpa','district','skills','qualifications','goal'];
- const done=f.filter(k=>profile[k]!==undefined&&profile[k]!==''&&profile[k]!==null).length;
- const extra=(profile.ielts!==undefined&&profile.ielts!=='')?1:0;
- return Math.round((done+extra)/(f.length+1)*100)}
+const SE_PROFILE_FIELDS=[['name','নাম','Name'],['district','জেলা / উপজেলা','District / Upazila'],['edu','শিক্ষা','Education'],['level','আবেদনের স্তর','Application level'],['subject','বিষয়','Subject'],['gpa','GPA / CGPA','GPA / CGPA'],['ielts','IELTS band (না থাকলে ফাঁকা রাখলেও চলবে)','IELTS band (optional)'],['passport','পাসপোর্ট আছে কিনা','Passport status'],['skills','দক্ষতা','Skills'],['qualifications','যোগ্যতা / সার্টিফিকেট','Qualifications'],['exp','অভিজ্ঞতা','Experience'],['lang','ভাষা','Languages'],['goal','লক্ষ্য','Goal'],['selfDeclared','Self-verification ঘোষণা','Self-verification declaration']];
+function profileFieldDone(k){return profile[k]!==undefined&&profile[k]!==''&&profile[k]!==null&&profile[k]!==false}
+function profileCompleteness(){const done=SE_PROFILE_FIELDS.filter(f=>profileFieldDone(f[0])).length;
+ return Math.round(done/SE_PROFILE_FIELDS.length*100)}
+function profileChecklistHTML(){const pct=profileCompleteness();
+ const missing=SE_PROFILE_FIELDS.filter(f=>!profileFieldDone(f[0]));
+ return `<div class="se-match"><div class="top"><div class="se-pct" style="--p:${pct}"><span>${pct}%</span></div>
+ <div style="flex:1;min-width:180px"><b>${L('Profile সম্পূর্ণ','Profile complete')}: ${pct}%</b>
+ <div class="se-profbar" style="height:14px;margin:8px 0"><i style="width:${pct}%"></i></div>
+ <div class="meta">${missing.length?L('আরও '+missing.length+'টি তথ্য বাকি — নিচে দেখুন কোনগুলো।',''+missing.length+' more fields remaining — see below.'):L('🎉 সব তথ্য দেওয়া হয়েছে!','🎉 All fields filled!')}</div></div></div>
+ <ul class="se-cond">${SE_PROFILE_FIELDS.map(f=>{const ok=profileFieldDone(f[0]);
+  return `<li><span>${ok?'✅':'⬜'}</span><span>${esc(L(f[1],f[2]))}${ok?'':' — <b>'+L('বাকি','missing')+'</b>'}</span></li>`}).join('')}</ul></div>`}
 function eligibilityCheck(d){const c=[];
  c.push({ok:d.bd?true:null,label:L('বাংলাদেশি আবেদনকারী যোগ্য','Bangladeshi applicants eligible')});
  if((d.lv||[]).length)c.push({ok:profile.level?(d.lv.includes(profile.level)?true:false):null,
@@ -1203,6 +1211,7 @@ function profileHTML(){const acc=profile.account,pct=profileCompleteness();
   <div class="meta"><b>${pct}%</b> ${L('profile সম্পূর্ণ','profile complete')}</div></div>
   ${acc?`<button class="btn ghost" onclick="logoutDemo()">${L('সাইন আউট','Sign out')}</button>`
        :`<button class="btn" onclick="loginMode='login';go('login')">Login / Sign up</button>`}</div></div>
+ ${profileChecklistHTML()}
  <div class="panel"><h3>📝 ${L('তথ্য, দক্ষতা ও যোগ্যতা','Info, skills & qualifications')}</h3>
  <div class="se-form">
  ${fld('pfName',L('নাম','Name'),profile.name)}
