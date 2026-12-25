@@ -359,6 +359,34 @@ body:not(.light) .bottomnav{background:#0b1026!important}
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://careerbd.onrender.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Career BD","alternateName":"Scholarship BD","url":"https://careerbd.onrender.com/","inLanguage":["bn","en"],"description":"Scholarship, UN, government and remote job guideline platform for Bangladeshi students."}</script>
+
+<style id="se-profile-style">
+/* Drawer like reference: full height, red head, close X, profile banner */
+#drawer{width:min(360px,92vw)!important}
+.dr-head{background:linear-gradient(90deg,#8f0f2a,#c2183a)!important;padding:18px 16px!important}
+.dr-head b{font-size:22px;letter-spacing:.5px}.dr-head .cap{font-size:30px}
+.dr-x{background:#ffffff33!important;border-radius:14px!important;font-size:20px!important}
+.dr-profile{padding:18px 16px!important;background:linear-gradient(180deg,#fff1f2,transparent)}
+body:not(.light) .dr-profile{background:linear-gradient(180deg,#c2183a22,transparent)}
+.dr-ava{width:64px!important;height:64px!important;flex-basis:64px!important;font-size:26px!important;border-color:#22c55e!important}
+.dr-pinfo b{font-size:19px!important}
+.se-profbar{height:9px;border-radius:99px;background:#00000018;overflow:hidden;margin-top:7px}
+.se-profbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15);border-radius:99px}
+.se-skip{width:100%;margin-top:12px;border:2px dashed #94a3b8;background:transparent;border-radius:14px;padding:14px;font-weight:900;font-size:17px;cursor:pointer;color:var(--tx)}
+.se-match{margin:10px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--bd);background:var(--card)}
+.se-match .top{display:flex;align-items:center;gap:12px}
+.se-pct{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;background:conic-gradient(#22c55e calc(var(--p)*1%),#94a3b833 0)}
+.se-pct>span{width:50px;height:50px;border-radius:50%;background:var(--card2);display:grid;place-items:center}
+.se-cond{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:15px;font-weight:700}
+.se-cond li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.se-form{display:grid;gap:12px}.se-form label{font-weight:800;display:grid;gap:6px}
+.se-form input,.se-form select,.se-form textarea{padding:13px;border-radius:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;width:100%}
+.se-chips{display:flex;flex-wrap:wrap;gap:8px}
+.se-chips button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:9px 14px;font-weight:800;cursor:pointer}
+.se-chips button.on{background:linear-gradient(90deg,#c2183a,#f97316);color:#fff;border-color:transparent}
+.se-check{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:10px;font-weight:700;line-height:1.5}
+.se-check input{width:22px;height:22px;margin-top:2px}
+</style>
 </head><body>
 <header>
 <button class="hbtn" id="burger" aria-label="Menu">☰</button>
@@ -446,6 +474,7 @@ function card(d){const mi=matchInfo(d);const dl=daysLeft(d),th=THUMBS[d.cat]||TH
  <div>${fundLabel(d)?`<span class="pill e">${fundLabel(d)}</span>`:''}${ieltsLabel(d)?`<span class="pill">${ieltsLabel(d)}</span>`:''}${d.bd?'<span class="pill g">🇧🇩 BD</span>':''}
  ${d.dlt?`<span class="pill ${dl!==null&&dl<30?'r':'g'}">⏰ ${esc(d.dlt)}${dl!==null&&dl>=0?' · '+dl+L(' দিন বাকি',' days left'):''}</span>`:''}</div>
  <div class="meta"><b class="${mi.cls}">● ${mi.label}</b> · ${esc(mi.reasons.slice(0,2).join(' · '))}</div>
+ ${(()=>{const e=eligibilityCheck(d);return `<div class="meta"><b>🎯 ${e.pct}%</b> ${L('শর্ত পূরণ','conditions')} (${e.done}/${e.total}) · ${e.conds.map(x=>x.ok===true?'✅':x.ok===false?'❌':'❓').join(' ')}</div>`})()}
  <div class="meta">${esc((d.cov||'').slice(0,145))}${(d.cov||'').length>145?'…':''}</div>
  <div class="row"><button class="btn" onclick="openDetails('${d.id}')">${L('বিস্তারিত','Details')}</button>
  <button class="btn gold" onclick="openPrompt('${d.id}','short')">🤖 Prompt</button>
@@ -1122,11 +1151,96 @@ function settingsHTML(){const t=settings.theme||'auto';
  <p class="meta" style="margin-top:10px">Powered by MD ATIKUL ISLAM · atikul3673@gmail.com</p></div>`}
 /* ---------- Login (local DEMO) ---------- */
 let loginMode='login';
+
+/* ===== v1.1: A-to-Z local profile, self-verification (self-declared), eligibility matching =====
+   Real Facebook/Gmail OAuth + server verification need backend/app setup — DEMO labelled.
+   Match % = fulfilled conditions / checkable conditions from the entry's own data + user profile.
+   It is guidance only, NOT an admission/selection chance. Unknown conditions shown with ❓. */
+function profileCompleteness(){const f=['name','edu','level','subject','gpa','district','skills','qualifications','goal'];
+ const done=f.filter(k=>profile[k]!==undefined&&profile[k]!==''&&profile[k]!==null).length;
+ const extra=(profile.ielts!==undefined&&profile.ielts!=='')?1:0;
+ return Math.round((done+extra)/(f.length+1)*100)}
+function eligibilityCheck(d){const c=[];
+ c.push({ok:d.bd?true:null,label:L('বাংলাদেশি আবেদনকারী যোগ্য','Bangladeshi applicants eligible')});
+ if((d.lv||[]).length)c.push({ok:profile.level?(d.lv.includes(profile.level)?true:false):null,
+  label:L('শিক্ষার স্তর: ','Study level: ')+d.lv.join('/')+(profile.level?L(' (আপনার: ',' (yours: ')+profile.level+')':'')});
+ if(d.ielts==='no')c.push({ok:true,label:L('IELTS লাগে না','No IELTS required')});
+ else if(d.ielts==='yes'){const band=d.band||6;
+  c.push({ok:(profile.ielts!==undefined&&profile.ielts!==''&&+profile.ielts>=band)?true:false,
+   label:'IELTS ≥ '+band+(profile.ielts?L(' (আপনার: ',' (yours: ')+profile.ielts+')':L(' (আপনার IELTS নেই/দেওয়া হয়নি)',' (you have none/not given)'))})}
+ else if(d.ielts==='depends')c.push({ok:null,label:L('IELTS প্রোগ্রাম অনুযায়ী — অফিসিয়াল পেজে যাচাই করুন','IELTS depends on programme — verify officially')});
+ if((d.subj||[]).length&&!d.subj.includes('সব বিষয়'))c.push({ok:profile.subject?(d.subj.some(x=>x.includes(profile.subject)||profile.subject.includes(x))?true:false):null,
+  label:L('বিষয়: ','Subject: ')+d.subj.join(', ')});
+ if(d.dl){const dl=daysLeft(d);c.push({ok:dl>=0?true:false,label:L('Deadline: ','Deadline: ')+(d.dlt||d.dl)+(dl>=0?' · '+dl+L(' দিন বাকি',' days left'):L(' · শেষ',' · passed'))})}
+ const known=c.filter(x=>x.ok!==null),done=known.filter(x=>x.ok).length;
+ return{conds:c,pct:known.length?Math.round(done/known.length*100):0,done,total:known.length}}
+function matchBoxHTML(d){const e=eligibilityCheck(d);
+ return `<div class="se-match"><div class="top"><div class="se-pct" style="--p:${e.pct}"><span>${e.pct}%</span></div>
+ <div><b>${L('যোগ্যতা মিল','Eligibility match')} · ${e.done}/${e.total} ${L('শর্ত পূরণ','conditions fulfilled')}</b>
+ <div class="meta">${L('নিজের দেওয়া profile অনুযায়ী হিসাব — ভর্তি/নির্বাচনের সম্ভাবনা নয়। চূড়ান্ত শর্ত অফিসিয়াল সাইটে।','Based on your own profile — not an admission chance. Final terms on the official site.')}</div></div></div>
+ <ul class="se-cond">${e.conds.map(x=>`<li><span>${x.ok===true?'✅':x.ok===false?'❌':'❓'}</span><span>${esc(x.label)}</span></li>`).join('')}</ul></div>`}
+const SE_SKILLS=['English','Computer','MS Office','Programming','Design','Video Editing','Writing','Teaching','Driving','Data Entry','Customer Support','Accounting'];
+function toggleSkill(sk){const arr=(profile.skills||'').split(',').map(x=>x.trim()).filter(Boolean);
+ const i=arr.indexOf(sk);if(i>=0)arr.splice(i,1);else arr.push(sk);profile.skills=arr.join(', ');save('se_profile',profile);render()}
+function saveProfileForm(){const g=id=>($('#'+id)?.value||'').trim();
+ profile={...profile,name:g('pfName')||profile.name,district:g('pfDistrict'),edu:g('pfEdu'),level:g('pfLevel'),
+  subject:g('pfSubject'),gpa:g('pfGpa'),ielts:g('pfIelts'),passport:g('pfPassport'),
+  qualifications:g('pfQual'),exp:g('pfExp'),lang:g('pfLang'),goal:g('pfGoal'),skills:g('pfSkills')||profile.skills,
+  selfDeclared:!!$('#pfDeclare')?.checked,docsReady:!!$('#pfDocs')?.checked};
+ save('se_profile',profile);alert(L('✅ Profile এই ফোনে save হয়েছে।','✅ Profile saved on this phone.'));render()}
+function profileHTML(){const acc=profile.account,pct=profileCompleteness();
+ const skills=(profile.skills||'').split(',').map(x=>x.trim()).filter(Boolean);
+ const top=[...DATA].map(d=>({d,e:eligibilityCheck(d)})).filter(x=>x.e.total>=2)
+  .sort((a,b)=>b.e.pct-a.e.pct||b.e.done-a.e.done).slice(0,8);
+ const fld=(id,label,val,ph)=>`<label>${label}<input id="${id}" value="${esc(val||'')}" placeholder="${esc(ph||'')}"></label>`;
+ const sel=(id,label,val,opts)=>`<label>${label}<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${val===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+ return `<h2 class="sec">👤 ${L('আমার Profile','My Profile')} <span class="g">A-to-Z</span></h2>
+ <div class="panel"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+  <div class="dr-ava">${acc?esc((acc.name||'S').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()):'🎓'}<i></i></div>
+  <div style="flex:1;min-width:200px"><b style="font-size:20px">${esc(profile.name||acc?.name||L('অতিথি (Skip করে ঘুরছেন)','Guest (browsing with Skip)'))}</b>
+  <div class="meta">${acc?esc((acc.email||'')+' · '+(acc.provider||'')+' · DEMO'):L('Login ছাড়াই সব দেখা যাবে। Login করলে profile save থাকবে (DEMO, এই ফোনে)।','Browse everything without login. Login saves your profile (DEMO, on this phone).')}</div>
+  <div class="se-profbar"><i style="width:${pct}%"></i></div>
+  <div class="meta"><b>${pct}%</b> ${L('profile সম্পূর্ণ','profile complete')}</div></div>
+  ${acc?`<button class="btn ghost" onclick="logoutDemo()">${L('সাইন আউট','Sign out')}</button>`
+       :`<button class="btn" onclick="loginMode='login';go('login')">Login / Sign up</button>`}</div></div>
+ <div class="panel"><h3>📝 ${L('তথ্য, দক্ষতা ও যোগ্যতা','Info, skills & qualifications')}</h3>
+ <div class="se-form">
+ ${fld('pfName',L('নাম','Name'),profile.name)}
+ ${fld('pfDistrict',L('জেলা / উপজেলা','District / Upazila'),profile.district)}
+ ${fld('pfEdu',L('শিক্ষা (যেমন: HSC 2025, BBA ১ম বর্ষ)','Education (e.g. HSC 2025, BBA 1st year)'),profile.edu)}
+ ${sel('pfLevel',L('কোন স্তরে আবেদন করতে চান','Level you want to apply for'),profile.level||'',
+   [['',L('— বেছে নিন —','— choose —')],['undergrad','Bachelor / Undergrad'],['masters','Masters'],['phd','PhD'],['exchange','Exchange'],['diploma','Diploma']])}
+ ${fld('pfSubject',L('বিষয় (যেমন: Management)','Subject (e.g. Management)'),profile.subject)}
+ ${fld('pfGpa',L('GPA / CGPA','GPA / CGPA'),profile.gpa)}
+ ${fld('pfIelts',L('IELTS band (না থাকলে ফাঁকা)','IELTS band (leave blank if none)'),profile.ielts)}
+ ${sel('pfPassport',L('পাসপোর্ট আছে?','Passport?'),profile.passport||'',
+   [['',L('— বেছে নিন —','— choose —')],['yes',L('আছে','Yes')],['no',L('নেই','No')],['applying',L('আবেদন করেছি','Applied')]])}
+ <label>${L('দক্ষতা বেছে নিন','Pick your skills')}</label>
+ <div class="se-chips">${SE_SKILLS.map(sk=>`<button type="button" class="${skills.includes(sk)?'on':''}" onclick="toggleSkill('${sk}')">${skills.includes(sk)?'✅ ':''}${sk}</button>`).join('')}</div>
+ ${fld('pfSkills',L('আরও দক্ষতা (কমা দিয়ে)','More skills (comma separated)'),profile.skills)}
+ ${fld('pfQual',L('যোগ্যতা / সার্টিফিকেট','Qualifications / certificates'),profile.qualifications)}
+ ${fld('pfExp',L('অভিজ্ঞতা','Experience'),profile.exp)}
+ ${fld('pfLang',L('ভাষা','Languages'),profile.lang,'বাংলা, English…')}
+ ${fld('pfGoal',L('লক্ষ্য','Goal'),profile.goal)}
+ <h3>🛡️ ${L('Self-verification (নিজের ঘোষণা)','Self-verification (self-declared)')}</h3>
+ <p class="meta">${L('এটি শুধু নিজের ঘোষণা — STUDY ERA এখনো server দিয়ে যাচাই করে না, তাই “verified” badge দেওয়া হয় না। ভুয়া তথ্য দেবেন না।','This is only your own declaration — STUDY ERA does not server-verify yet, so no “verified” badge is given. Do not enter false info.')}</p>
+ <label class="se-check"><input type="checkbox" id="pfDeclare" ${profile.selfDeclared?'checked':''}><span>${L('আমি ঘোষণা করছি উপরের তথ্য সত্য।','I declare the above information is true.')}</span></label>
+ <label class="se-check"><input type="checkbox" id="pfDocs" ${profile.docsReady?'checked':''}><span>${L('আমার সার্টিফিকেট/ডকুমেন্ট প্রস্তুত আছে (কাউকে পাঠাবেন না, শুধু নিজের কাছে রাখুন)।','My certificates/documents are ready (do not send them to anyone, keep them yourself).')}</span></label>
+ <button class="btn" style="width:100%" onclick="saveProfileForm()">💾 ${L('Profile Save করুন','Save profile')}</button>
+ </div></div>
+ <h2 class="sec">🎯 ${L('আপনার যোগ্যতায় সেরা মিল','Best matches for your eligibility')}</h2>
+ <p class="meta">${L('Scholarship / UN / Job — শর্ত পূরণ হলে ✅, বাকি থাকলে ❌, জানা না গেলে ❓। % হলো শর্ত পূরণের হিসাব, নির্বাচনের গ্যারান্টি নয়।','Scholarship / UN / Job — ✅ fulfilled, ❌ remaining, ❓ unknown. % is conditions fulfilled, not a selection guarantee.')}</p>
+ ${top.map(x=>`<div class="panel"><b style="font-size:18px">${esc(bn()?(x.d.bn||x.d.n):x.d.n)}</b>
+  <div class="meta">📍 ${esc(x.d.c||'')} · ${esc(catName(x.d.cat==='govt'?'un':x.d.cat))}</div>
+  ${matchBoxHTML(x.d)}
+  <div class="row"><button class="btn" onclick="openDetails('${x.d.id}')">${L('বিস্তারিত','Details')}</button>
+  ${x.d.url?`<a class="btn ghost" href="${esc(x.d.url)}" target="_blank" rel="noopener">${L('অফিসিয়াল লিংক','Official link')} ↗</a>`:''}</div></div>`).join('')}`}
 function loginHTML(){const acc=profile.account;
  if(acc)return `<div class="loginwrap"><h2 class="sec">👤 ${L('আমার Account','My Account')} <span class="g">DEMO</span></h2>
  <div class="panel"><p style="font-size:18px"><b>${esc(acc.name||acc.email||'')}</b></p>
  <p class="meta">${esc(acc.email||'')} · ${esc(acc.provider||'Email')} · ${L('local demo account (এই ফোনেই)','local demo account (this phone only)')}</p>
- <div class="row"><button class="btn" onclick="go('dashboard')">📌 Dashboard</button>
+ <div class="row"><button class="btn" onclick="go('profile')">👤 ${L('আমার Profile A-to-Z','My Profile A-to-Z')}</button>
+ <button class="btn" onclick="go('dashboard')">📌 Dashboard</button>
  <button class="btn ghost" onclick="go('settings')">⚙️ Settings</button>
  <button class="btn ghost" onclick="logoutDemo()">${L('Logout','Logout')}</button></div></div></div>`;
  return `<div class="loginwrap"><h2 class="sec">🎓 STUDY ERA <span class="g">${loginMode==='login'?'Login':'Register'}</span></h2>
@@ -1140,13 +1254,14 @@ function loginHTML(){const acc=profile.account;
  <input class="fld" id="liPw" type="password" placeholder="${L('নমুনা password (আসলটা নয়!)','Sample password (not your real one!)')}" autocomplete="off" style="margin:7px 0">
  <p class="meta" id="liMsg"></p>
  <button class="btn" style="width:100%" onclick="emailDemo()">${loginMode==='login'?'Login':'Register'} (DEMO)</button>
+ <button class="se-skip" onclick="go('home')">⏭️ ${L('Skip — login ছাড়াই ঘুরে দেখুন','Skip — browse without login')}</button>
  <p class="meta" style="text-align:center;margin-top:12px">${loginMode==='login'?L('Account নেই?','No account?'):L('Account আছে?','Have an account?')}
  <button class="chipbtn" onclick="loginMode='${loginMode==='login'?'register':'login'}';render()">${loginMode==='login'?'Register':'Login'}</button></p>
  </div></div>`}
 function emailDemo(){const em=($('#liEmail')?.value||'').trim(),pw=$('#liPw')?.value||'',nm=($('#liName')?.value||'').trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||pw.length<4){$('#liMsg').textContent=L('⚠️ সঠিক email ও কমপক্ষে ৪ অক্ষরের নমুনা password দিন।','⚠️ Enter a valid email and a sample password of 4+ characters.');return}
  profile={...profile,name:nm||profile.name||em.split('@')[0],account:{email:em,name:nm||em.split('@')[0],provider:'Email (DEMO)'}};
- save('se_profile',profile);if($('#liPw'))$('#liPw').value='';go('dashboard')}
+ save('se_profile',profile);if($('#liPw'))$('#liPw').value='';go('profile')}
 function socialDemo(p){profile={...profile,account:{email:'',name:(profile.name||'STUDY ERA User'),provider:p+' (DEMO)'}};
  save('se_profile',profile);alert(L('DEMO: '+p+' login এখন নমুনা — আসল '+p+' login পূর্ণাঙ্গ version-এ server/app setup দিয়ে হবে। কোনো password নেওয়া হয়নি।','DEMO: '+p+' login is a sample — real '+p+' login needs server/app setup in the full version. No password was collected.'));go('dashboard')}
 function logoutDemo(){delete profile.account;save('se_profile',profile);render()}
@@ -1158,7 +1273,7 @@ function drawerHTML(){
  const sec=t=>`<div class="dr-sec">${t}</div>`;
  const initials=acc?esc((acc.name||'S').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()):'🎓';
  const profileCard=acc
-  ?`<div class="dr-profile"><div class="dr-ava">${initials}<i></i></div><div class="dr-pinfo"><b>${esc(acc.name||profile.name||'STUDY ERA User')}</b><span>${esc(acc.email||acc.provider||'')}</span><span>${esc(acc.provider||'')} · DEMO</span></div></div>`
+  ?`<div class="dr-profile"><div class="dr-ava">${initials}<i></i></div><div class="dr-pinfo"><b>${esc(acc.name||profile.name||'STUDY ERA User')}</b><span>${esc(acc.email||acc.provider||'')}</span><span>${esc(acc.provider||'')} · DEMO</span><div class="se-profbar"><i style="width:${profileCompleteness()}%"></i></div><span>${profileCompleteness()}% ${L('profile সম্পূর্ণ','profile complete')}</span></div></div>`
   :`<div class="dr-profile"><div class="dr-ava">🎓</div><div class="dr-pinfo"><b>${L('স্বাগতম!','Welcome!')}</b><span>${L('Login করলে profile এখানে দেখাবে','Login to see your profile here')}</span></div></div>
     <div class="dr-auth"><button onclick="loginMode='login';go('login')">Login</button><button onclick="loginMode='register';go('login')">Sign up</button></div>`;
  const mods=MODS.map(m=>item(m[0],m[1],m[4],m[3])).join('');
@@ -1167,7 +1282,8 @@ function drawerHTML(){
  +profileCard
  +sec(L('মূল','Main'))
  +item('home','🏠','হোম','Home')
- +item('dashboard','👤','আমার অ্যাকাউন্ট','My Account')
+ +item('profile','👤','আমার Profile A-to-Z','My Profile A-to-Z')
+ +item('dashboard','📌','আমার অ্যাকাউন্ট','My Account')
  +item('dashboard','❤️','সেভ করা','Saved')
  +item('dashboard','🧭','অ্যাপ্লিকেশন ট্র্যাকার','Application Tracker')
  +item('explore','🔍','সব সুযোগ খুঁজুন','Explore All')
@@ -1197,7 +1313,7 @@ function render(){
  $('#drawer').innerHTML=drawerHTML();
  $('#bottomnav').innerHTML=[['home','🏠','হোম','Home'],['explore','🧭','Explore','Explore'],['ai','👑','AI','AI'],['dashboard','❤️','Saved','Saved'],['community','👥','কমিউনিটি','Community']]
   .map((n,i)=>`<button class="${view===n[0]?'on':''}${i===2?' center':''}" onclick="go('${n[0]}')"><span class="bi">${n[1]}</span>${L(n[2],n[3])}</button>`).join('');
- {const pb=$('#seProfileBtn');if(pb){const acc=profile.account;pb.innerHTML=(acc&&acc.photo?`<img src="${esc(acc.photo)}" alt="">`:acc?esc((acc.name||'S').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()):'🎓')+'<i></i>';pb.title=acc?(acc.name||'Profile'):'Login';pb.onclick=()=>go(acc?'dashboard':'login')}}
+ {const pb=$('#seProfileBtn');if(pb){const acc=profile.account;pb.innerHTML=(acc&&acc.photo?`<img src="${esc(acc.photo)}" alt="">`:acc?esc((acc.name||'S').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()):'🎓')+'<i></i>';pb.title=acc?(acc.name||'Profile'):'Login';pb.onclick=()=>go(acc?'profile':'login')}}
  if(view==='home')seLoadNotices();
  $('#langBtn').textContent=bn()?'EN':'বাংলা';
  applyTheme();
@@ -1226,6 +1342,7 @@ function render(){
  else if(view==='settings')html=settingsHTML();
  else if(view==='alerts')html=alertsHTML();
  else if(view==='login')html=loginHTML();
+ else if(view==='profile')html=profileHTML();
  else if(view.startsWith('govt-'))html=govtHTML(view.slice(5));
  else html=homeHTML();
  $('#app').innerHTML=html;
@@ -1244,7 +1361,7 @@ function render(){
  <p style="max-width:1240px;margin:18px auto 0;font-size:12px">Powered by MD ATIKUL ISLAM · atikul3673@gmail.com · STUDY ERA DEMO</p>`}
 $('#burger').onclick=()=>$('#drawer').classList.toggle('open');
 $('#dotsBtn').onclick=()=>{const m=$('#dotsMenu');m.classList.toggle('hidden');
- m.innerHTML=[['👤 '+L('আমার প্রোফাইল','My Profile'),"go('dashboard')"],['⭐ Recommendations',"go('rec')"],['❤️ '+L('Save করা','Saved'),"go('dashboard')"],
+ m.innerHTML=[['👤 '+L('আমার প্রোফাইল','My Profile'),"go('profile')"],['⭐ Recommendations',"go('rec')"],['❤️ '+L('Save করা','Saved'),"go('dashboard')"],
  ['🧭 Application Tracker',"go('dashboard')"],['⚙️ Settings',"go('settings')"],['🔔 Notification Centre',"go('alerts')"],['🛡️ Admin DEMO',"go('admin')"],['🌙/☀️ '+(document.body.classList.contains('light')?'Dark':'Light'),'toggleTheme()'],
  ['🌐 '+(bn()?'English':'বাংলা'),'toggleLang()'],['🤖 AI সহকারী — প্রশ্ন করুন',"go('ai')"],['🛠️ Tools',"go('tools')"]]
  .map(x=>`<button onclick="document.getElementById('dotsMenu').classList.add('hidden');${x[1]}">${x[0]}</button>`).join('')};
