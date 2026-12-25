@@ -676,7 +676,7 @@ function introHTML(){const total=allItems().length;
  <path d="M272 255c0-48 12-72 28-72s28 24 28 72z" fill="url(#hg)"/><rect x="322" y="205" width="52" height="38" rx="5" fill="#0f172a" stroke="#22d3ee"/><path d="M330 218h36M330 230h26" stroke="#22d3ee"/>
  <path d="M160 108Q290 20 405 52" stroke="#facc15" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
  <text x="42" y="292" fill="#a9b8dd" font-size="14">🇧🇩 Bangladesh → 🌍 World · ${total} ${L('টি যাচাই করা এন্ট্রি','verified entries')}</text></svg></div></div>`}
-function heroGo(){cat='all';view='explore';render();const q=$('#q');if(q){q.value=$('#heroSearch')?.value||'';drawCards()}}
+function heroGo(){cat='all';go('explore');const q=$('#q');if(q){q.value=$('#heroSearch')?.value||'';drawCards()}}
 function homeHTML(){const soon=allItems().filter(d=>daysLeft(d)!==null&&daysLeft(d)>=0).sort((a,b)=>daysLeft(a)-daysLeft(b)).slice(0,6);
  const sch=personalSort(DATA.filter(d=>d.cat==='scholarship')).slice(0,6),jobs=personalSort(DATA.filter(d=>d.cat==='remote'||d.cat==='govt')).slice(0,6),forYou=personalSort(allItems()).slice(0,6);
  return ` <h2 class="sec">🌈 ${L('সব','All')} <span class="g">Era</span> ${L('মডিউল','Modules')}</h2>
@@ -870,7 +870,7 @@ function newsHTML(){return modHead('news')+officialPanel()+`<div class="grid">
 function globalHTML(){const byC={};DATA.forEach(d=>{if(d.c)byC[d.c]=(byC[d.c]||0)+1});
  const countries=Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,24);
  cat='visa';return modHead('global')+`<h3>🗺️ ${L('দেশ অনুযায়ী সুযোগ (আসল সংখ্যা)','Opportunities by country (real counts)')}</h3>
- <div class="grid">${countries.map(([c,n])=>`<button class="mod" onclick="cat='all';view='explore';render();document.getElementById('fCountry').value='${esc(c)}';drawCards()"><span class="scene"><span>${n} ${L('টি এন্ট্রি','entries')}</span><b>🌍</b><i></i></span><b>${esc(c)}</b><span>${n} ${L('টি যাচাই করা সুযোগ','verified opportunities')}</span></button>`).join('')}</div>`
+ <div class="grid">${countries.map(([c,n])=>`<button class="mod" onclick="cat='all';go('explore');document.getElementById('fCountry').value='${esc(c)}';drawCards()"><span class="scene"><span>${n} ${L('টি এন্ট্রি','entries')}</span><b>🌍</b><i></i></span><b>${esc(c)}</b><span>${n} ${L('টি যাচাই করা সুযোগ','verified opportunities')}</span></button>`).join('')}</div>`
  +exploreHTML('🛂 '+L('ভিসা গাইড','Visa Guides'),L('২২টি দেশ — অফিসিয়াল সরকারি লিংকসহ। ভিসার গ্যারান্টি কেউ দিতে পারে না।','22 countries — official government links. Nobody can guarantee a visa.'))
  +guidePanel('Global Era — বিদেশে পড়া ও ভিসা')}
 function campusHTML(){return modHead('campus')+`<div class="panel"><h3>🏫 শ্রীপুর সরকারি কলেজ</h3>
@@ -1313,7 +1313,9 @@ function drawerHTML(){
  +(acc?`<button class="dr-sign" onclick="logoutDemo()">↪ ${L('সাইন আউট','Sign out')}</button>`
       :`<button class="dr-sign" onclick="loginMode='login';go('login')">↪ Login / Sign up</button>`);
 }
-function go(v){view=v;try{history.replaceState(null,'','#'+v)}catch(e){}shown=30;$('#drawer').classList.remove('open');render();window.scrollTo({top:0,behavior:'smooth'})}
+function domainView(){const h=(location.hostname||'').toLowerCase().split('.')[0];return {scholarshipbd:'scholarship',jobbd:'jobs',unbd:'un',careerbd:'home'}[h]||'home'}
+function go(v){if(v!==view){try{history.pushState({view:v},'','#'+v)}catch(e){}}view=v;shown=30;$('#drawer').classList.remove('open');render();window.scrollTo({top:0,behavior:'smooth'})}
+window.addEventListener('popstate',e=>{view=(e.state&&e.state.view)||(location.hash.length>1?location.hash.slice(1):'home');shown=30;const d=$('#drawer');if(d)d.classList.remove('open');render();window.scrollTo({top:0})});
 function toggleLang(){lang=bn()?'en':'bn';save('se_lang',lang);render()}
 function render(){
  $('#hero').innerHTML=view==='home'?heroHTML():'';
@@ -1378,10 +1380,11 @@ $('#langBtn').onclick=toggleLang;$('#themeBtn').onclick=toggleTheme;
 $('#notifBtn').onclick=()=>go('alerts');
 $('#settingsBtn').onclick=()=>go('settings');
 $('#loginBtn').onclick=()=>go('login');
-$('#headSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){cat='all';view='explore';render();$('#q').value=e.target.value;drawCards()}});
+$('#headSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){cat='all';go('explore');$('#q').value=e.target.value;drawCards()}});
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(settings.theme==='auto')applyTheme()})}catch(e){}
-if(location.hash&&location.hash.length>1)view=location.hash.slice(1);
+view=(location.hash&&location.hash.length>1)?location.hash.slice(1):domainView();
+try{history.replaceState({view:'home'},'','#home');if(view!=='home')history.pushState({view:view},'','#'+view)}catch(e){}
 render();
 
 </script></body></html>
