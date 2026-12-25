@@ -1051,7 +1051,6 @@ function privateHTML(){cat='private';return modHead('private')
  +privateGrid()
  +guidePanel(L('বাংলাদেশ বেসরকারি চাকরি — সার্কুলার বোঝা ও আবেদন','Bangladesh Private Jobs — circulars and applying'))}
 function privateCatHTML(key){const db=BD_PRIVATE_DB.find(x=>x.id===key)||BD_PRIVATE_DB[0];
- const circ=CIRC[g[0]];const verifyTxt=circ?circ.post:L('তথ্য যাচাই চলছে','Verifying');
  const slides=[{img:PHOTOS.future,alt:'Private jobs artwork',tag:db.icon+' '+L('বেসরকারি চাকরি','Private Jobs'),title:L(db.bn,db.en),sub:db.info},
  {img:PHOTOS.community,alt:'Workplace photo (licensed)',tag:'💡 '+L('সহজে বুঝুন','Understand easily'),title:L(db.bn,db.en),sub:L('শুধু কোম্পানির অফিসিয়াল career পেজে আবেদন করুন','Apply only on the company official career page')},
  {img:PHOTOS.course,alt:'Career photo (licensed)',tag:'🧭 A-to-Z',title:L('সার্কুলার → যোগ্যতা → CV → আবেদন','Circular → Eligibility → CV → Apply'),sub:L('আবেদনের নামে টাকা চাইলে সতর্ক থাকুন','Beware of money requests for applying')}];
