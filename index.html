@@ -1327,10 +1327,10 @@ function adminEdit(i){const t=prompt(L('নতুন Title','New title'),adminIt
 /* Tile mini-slideshows: background photo changes one-by-one (v0.2) */
 /* Bangladesh govt artwork: original SVG, flag green/red + parliament geometry — no foreign photo */
 function bdArt(v){const cols=[['#006a4e','#004d38','#f42a41'],['#007a57','#005c40','#e11d48'],['#005c40','#003d2b','#f42a41']][v%3];
- const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${cols[0]}'/><stop offset='1' stop-color='${cols[1]}'/></linearGradient></defs><rect width='900' height='520' fill='url(#g)'/><circle cx='${620+v*40}' cy='150' r='105' fill='${cols[2]}' opacity='.92'/><g fill='#ffffff' opacity='.16'><rect x='70' y='300' width='90' height='150'/><rect x='180' y='250' width='120' height='200'/><rect x='320' y='320' width='80' height='130'/><rect x='420' y='270' width='140' height='180'/><rect x='580' y='330' width='90' height='120'/><rect x='690' y='290' width='120' height='160'/></g><g fill='#ffffff' opacity='.28'><circle cx='240' cy='330' r='34'/><rect x='455' y='310' width='70' height='70'/><circle cx='750' cy='360' r='28'/></g><rect y='450' width='900' height='70' fill='#022c22' opacity='.55'/><text x='60' y='105' font-family='sans-serif' font-size='54' font-weight='900' fill='#ffffff'>বাংলাদেশ</text><text x='62' y='150' font-family='sans-serif' font-size='27' font-weight='700' fill='#d1fae5'>সরকারি চাকরি • BCS • অফিসিয়াল সার্কুলার</text></svg>`;
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${cols[0]}'/><stop offset='1' stop-color='${cols[1]}'/></linearGradient></defs><rect width='900' height='520' fill='url(#g)'/><g fill='#ffffff' opacity='.16'><rect x='70' y='300' width='90' height='150'/><rect x='180' y='250' width='120' height='200'/><rect x='320' y='320' width='80' height='130'/><rect x='420' y='270' width='140' height='180'/><rect x='580' y='330' width='90' height='120'/><rect x='690' y='290' width='120' height='160'/></g><g fill='#ffffff' opacity='.28'><circle cx='240' cy='330' r='34'/><rect x='455' y='310' width='70' height='70'/><circle cx='750' cy='360' r='28'/></g><rect y='450' width='900' height='70' fill='#022c22' opacity='.55'/></svg>`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 PHOTOS.bd1=bdArt(0);PHOTOS.bd2=bdArt(1);PHOTOS.bd3=bdArt(2);
-function bdCatArt(icon,label,sub){const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#007a57'/><stop offset='1' stop-color='#003d2b'/></linearGradient></defs><rect width='900' height='520' fill='url(#g)'/><circle cx='720' cy='140' r='100' fill='#f42a41' opacity='.92'/><g fill='#ffffff' opacity='.14'><rect x='60' y='330' width='110' height='120'/><rect x='200' y='290' width='140' height='160'/><rect x='380' y='340' width='100' height='110'/><rect x='520' y='300' width='130' height='150'/><rect x='690' y='350' width='120' height='100'/></g><text x='620' y='360' font-size='150' text-anchor='middle'>${icon}</text><text x='60' y='120' font-family='sans-serif' font-size='58' font-weight='900' fill='#ffffff'>${label}</text><text x='62' y='172' font-family='sans-serif' font-size='29' font-weight='700' fill='#d1fae5'>${sub}</text><text x='62' y='222' font-family='sans-serif' font-size='25' font-weight='700' fill='#fef9c3'>🇧🇩 বাংলাদেশ সরকারি নিয়োগ</text><rect y='452' width='900' height='68' fill='#022c22' opacity='.55'/></svg>`;
+function bdCatArt(icon,label,sub){const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#007a57'/><stop offset='1' stop-color='#003d2b'/></linearGradient></defs><rect width='900' height='520' fill='url(#g)'/><g fill='#ffffff' opacity='.14'><rect x='60' y='330' width='110' height='120'/><rect x='200' y='290' width='140' height='160'/><rect x='380' y='340' width='100' height='110'/><rect x='520' y='300' width='130' height='150'/><rect x='690' y='350' width='120' height='100'/></g><text x='770' y='300' font-size='96' text-anchor='middle' opacity='.9'>${icon}</text><rect y='452' width='900' height='68' fill='#022c22' opacity='.55'/></svg>`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 PHOTOS.govt_police=bdCatArt('👮','পুলিশ','কনস্টেবল • এসআই • অফিসিয়াল সার্কুলার');
 PHOTOS.govt_army=bdCatArt('🛡️','ডিফেন্স / সশস্ত্র বাহিনী','সেনা • নৌ • বিমান • BGB • আনসার');
@@ -1452,7 +1452,7 @@ function govtHTML(key){const g=GOVT.find(x=>x[0]===key)||GOVT[0];const db=BD_GOV
  <button class="btn ghost" onclick="go('jobs')">← Jobs Era</button></div>
  <p class="meta">${g[4]} · ${L('লিংকটি অফিসিয়াল ডোমেইন; সাইট না খুললে পরে আবার চেষ্টা করুন ও ডোমেইন মিলিয়ে নিন।','Official domain; if it does not open, retry later and check the domain.')}</p></div>
  ${db.units&&db.units.length?`<div class="panel"><h3>${db.icon} ${L(db.bn+' — সব ইউনিট / পদ','All units / ranks')}</h3>
- <div class="grid">${db.units.map(u=>`<a class="mod unitcard" style="text-decoration:none" href="${esc(u.url)}" target="_blank" rel="noopener"><span class="ic">${u.icon}</span><b>${L(u.bn,u.en)}</b><span>${esc(u.info)}</span><span class="unitlink">🔗 ${esc(u.url.replace('https://',''))} ↗</span></a>`).join('')}</div>
+ <div class="grid unitgrid">${db.units.map((u,ui)=>`<a class="mod unitcard" style="text-decoration:none" href="${esc(u.url)}" target="_blank" rel="noopener"><img class="unitbg" src="${PHOTOS[['govt_army','global','future','community','campus2','hero','police','govtsec'][ui%8]]||PHOTOS.hero}" alt="${esc(u.en)}" loading="lazy"><span class="unitshade"></span><span class="ic">${u.icon}</span><b>${L(u.bn,u.en)}</b><span class="unitinfo">${esc(u.info)}</span><span class="unitlink">🔗 ${esc(u.url.replace('https://',''))} ↗</span></a>`).join('')}</div>
  <p class="meta">🛡️ ${L('শুধু প্রকাশ্য অফিসিয়াল তথ্য — চলমান সার্কুলার, যোগ্যতা ও deadline সংশ্লিষ্ট বাহিনীর অফিসিয়াল সাইটেই যাচাই করুন।','Public official info only — verify live circulars, eligibility and deadlines on the force official site.')}</p></div>`:''}
  <div class="panel"><h3>🧭 ${L('কীভাবে চেক করবেন — ধাপে ধাপে','How to check — step by step')}</h3>
  <ol style="line-height:1.9"><li>${L('অফিসিয়াল পোর্টালে ঢুকে চলমান সার্কুলার/নোটিশ খুঁজুন','Open the official portal and find live circulars/notices')}</li>
@@ -2122,6 +2122,21 @@ render();
 .cvpaper{background:#fff;color:#111;border-radius:16px;padding:22px;max-width:760px;margin:14px auto;box-shadow:0 8px 30px rgba(0,0,0,.18);text-align:left}
 .cvpaper h2{margin:0}.cvpaper h3{border-bottom:2px solid #e11d48;padding-bottom:4px}
 @media print{body>*{display:none!important}#cvPrint{display:block!important}}
+
+/* fix 2026-12-26 screenshots: banner/unit/table */
+.unitgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important;gap:9px!important}
+.unitcard{position:relative;padding:12px 13px!important;min-height:118px;display:flex;flex-direction:column;gap:5px;color:#fff!important}
+.unitcard .unitbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.unitcard .unitshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,20,14,.42),rgba(2,20,14,.86));z-index:1}
+.unitcard>*:not(.unitbg):not(.unitshade){position:relative;z-index:2}
+.unitcard .ic{width:38px;height:38px;display:grid;place-items:center;background:rgba(255,255,255,.94);border-radius:50%;font-size:20px!important;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.unitcard b{color:#fff;font-size:15px!important}
+.unitcard .unitinfo{color:#e7f6ee;font-size:12px!important;line-height:1.45}
+.unitcard .unitlink{color:#a5f3fc;font-size:11.5px;word-break:break-all}
+.panel table{table-layout:fixed}
+.panel th{width:118px;min-width:118px;overflow-wrap:normal!important;word-break:normal!important;hyphens:none;vertical-align:top}
+.panel td{overflow-wrap:break-word!important;word-break:normal!important}
+@media(max-width:480px){.panel th{width:104px;min-width:104px;font-size:13px}.panel td{font-size:13.5px}}
 </style>
 <script>
 /* Career BD patch 2026-12-26: Connectivity, My Account+CV, footer links, match%
