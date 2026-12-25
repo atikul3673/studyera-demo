@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://careerbd.onrender.com/sitemap.xml
+Sitemap: https://scholarshipbd.onrender.com/sitemap.xml

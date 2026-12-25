@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STUDY ERA — Learn • Grow • Achieve | Education, Career & Future Opportunity Platform</title>
-<meta name="description" content="STUDY ERA: Bangladeshi and National University students, job seekers — scholarships, jobs, study, courses, results, global opportunities with official links and Bengali guidance. DEMO.">
+<title>Career BD | Scholarship BD — Scholarship, UN, Government & Remote Job Guideline Bangladesh</title>
 <meta name="theme-color" content="#050b24">
 <link rel="manifest" href='data:application/manifest+json,{"name":"STUDY ERA","short_name":"StudyEra","start_url":".","display":"standalone","background_color":"#050b24","theme_color":"#050b24"}'>
 <style>
@@ -23,8 +22,32 @@ nav.top button.on,nav.top button:hover{background:#3b82f633;color:var(--tx)}
 .hsearch{flex:0 1 150px;min-width:0;max-width:170px;margin-left:auto}
 .hsearch input{width:100%;padding:7px 11px;font-size:13px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
 @media(min-width:1100px){nav.top{display:flex}.hsearch{margin-left:8px}#burger{display:none}body{padding-bottom:0}}
-#drawer{position:fixed;inset:0 auto 0 0;width:290px;max-width:86vw;background:var(--card2);z-index:90;transform:translateX(-106%);transition:.25s;padding:16px;overflow:auto;border-right:1px solid var(--bd)}
-#drawer.open{transform:none}#drawer button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 8px;border-bottom:1px solid var(--bd);font-weight:700}
+#drawer{position:fixed;inset:0 auto 0 0;width:320px;max-width:88vw;background:var(--card2);z-index:90;transform:translateX(-106%);transition:.25s;padding:0 0 18px;overflow-y:auto;overflow-x:hidden;border-right:1px solid var(--bd);box-shadow:18px 0 45px #0007}
+#drawer.open{transform:none}
+.dr-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--grad);color:#fff}
+.dr-head .cap{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#ffffff2b;display:grid;place-items:center;font-size:24px}
+.dr-head b{font-size:20px;letter-spacing:.4px;line-height:1.1}.dr-head small{display:block;font-size:9px;letter-spacing:1.6px;opacity:.92;font-weight:800}
+.dr-x{margin-left:auto;width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:0;background:#ffffff2b;color:#fff;font-size:19px;font-weight:900}
+.dr-profile{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--bd);min-width:0}
+.dr-ava{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;background:var(--grad);border:3px solid var(--em);position:relative}
+.dr-ava i{position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;border-radius:50%;background:var(--em);border:2px solid var(--card2)}
+.dr-pinfo{min-width:0;flex:1}.dr-pinfo b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-pinfo span{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.dr-auth{display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.dr-auth button{flex:1;min-width:0;border-radius:12px;padding:11px 6px;font-weight:900;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.dr-auth button:first-child{background:var(--grad);color:#fff;border:0}
+.dr-sec{padding:16px 16px 2px;color:var(--pink);font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+#drawer .dr-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;padding:11px 16px;font-weight:700;font-size:15.5px;color:var(--tx)}
+#drawer .dr-item .di{width:30px;flex:0 0 30px;text-align:center;font-size:21px}
+#drawer .dr-item.on{background:#ec48991f;border-left-color:var(--pink);color:var(--pink)}
+#drawer .dr-item:active{background:#3b82f62b}
+.dr-card{margin:16px;padding:16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0f766e,#10b981);box-shadow:0 12px 28px #05966944}
+.dr-card small{font-weight:900;letter-spacing:1.5px}.dr-card b{display:block;font-size:19px;line-height:1.35;margin:7px 0}
+.dr-card p{margin:0 0 12px;font-size:13.5px;line-height:1.55;opacity:.95}
+.dr-card button{border:0;border-radius:99px;padding:10px 16px;font-weight:900;background:#ffffff38;color:#fff}
+.dr-lang{margin:4px 16px 12px;padding:14px 16px;border-radius:17px;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;display:flex;align-items:center;gap:10px}
+.dr-lang b{font-size:16px;line-height:1.25}.dr-lang button{margin-left:auto;border:0;border-radius:99px;padding:9px 14px;font-weight:900;background:#fff;color:#312e81;white-space:nowrap}
+.dr-sign{margin:0 16px;width:calc(100% - 32px);border:0;border-radius:14px;padding:13px;font-weight:900;background:#ec48991f;color:var(--pink);font-size:15.5px}
 .hero{position:relative;overflow:hidden;padding:10px 12px 2px;max-width:100vw}
 .hero-in{max-width:1240px;margin:auto;display:grid;gap:18px;align-items:center}
 @media(min-width:950px){.hero-in{grid-template-columns:1.15fr .85fr}}
@@ -205,13 +228,78 @@ label.chk{display:flex;gap:9px;align-items:flex-start;padding:8px 0;line-height:
 .tilegrid .tile .ov .expl{display:block;margin-top:7px;background:#02061799;border:1px solid #ffffff44;border-radius:12px;padding:8px 11px;font-weight:700;color:#fef9c3;line-height:1.55}
 .tilegrid .tile .dots2{top:auto;bottom:12px;left:auto;right:14px;transform:none}
 @media(max-width:560px){.tilegrid .tile,.tilegrid .tile-wide{min-height:262px}}
-</style></head><body>
+</style><style>
+/* Home layout switch (visible above modules, synced with Settings) */
+.layoutswitch{display:flex;gap:6px;max-width:920px;margin:14px auto 12px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:99px;box-shadow:0 8px 24px #00000033}
+.layoutswitch button{flex:1;min-width:0;border:0;background:transparent;color:var(--tx);padding:11px 6px;border-radius:99px;font-weight:800;font-size:clamp(13px,3.6vw,16px);cursor:pointer;white-space:nowrap}
+.layoutswitch button.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px #00000044}
+.layoutswitch button:active{transform:scale(.98)}
+/* Layout modes (Settings): big default / small icon / list */
+.tile .smalltitle,.tile .smallsub{display:none}
+.tilegrid.layout-small{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;max-width:920px;margin:0 auto}
+@media(min-width:700px){.tilegrid.layout-small{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.tilegrid.layout-small .tile,.tilegrid.layout-small .tile-wide{grid-column:auto;min-height:176px;border-radius:22px;border-width:1px;box-shadow:0 10px 26px #00000044}
+.tilegrid.layout-small .tile img,.tilegrid.layout-small .tile .dots2,.tilegrid.layout-small .tile .prio{display:none!important}
+.tilegrid.layout-small .tile .tint{opacity:1;mix-blend-mode:normal}
+.tilegrid.layout-small .tile .emo{top:16px;left:16px;font-size:54px;animation:none}
+.tilegrid.layout-small .tile .cnt{top:12px;right:12px;font-size:11px;padding:3px 8px}
+.tilegrid.layout-small .tile .ov{background:linear-gradient(180deg,transparent 42%,#020617b8);padding:14px;justify-content:flex-end}
+.tilegrid.layout-small .tile .ov b,.tilegrid.layout-small .tile .ov>span{display:none}
+.tilegrid.layout-small .tile .ov .smalltitle{display:block;font-size:clamp(17px,4.8vw,21px);font-weight:900;line-height:1.25;color:#fff;text-shadow:0 2px 8px #000;overflow-wrap:anywhere}
+.tilegrid.layout-small .tile .ov .smallsub{display:block;font-size:13px;font-weight:700;color:#e0f2fe;margin-top:3px;overflow-wrap:anywhere}
+.tilegrid.layout-list{grid-template-columns:minmax(0,1fr)!important;gap:10px;max-width:920px;margin:0 auto}
+.tilegrid.layout-list .tile,.tilegrid.layout-list .tile-wide{grid-column:1/-1;min-height:108px;height:108px;border-radius:18px;border-width:1px}
+.tilegrid.layout-list .tile .dots2,.tilegrid.layout-list .tile .prio,.tilegrid.layout-list .tile .ov .expl,.tilegrid.layout-list .tile .ov .smalltitle,.tilegrid.layout-list .tile .ov .smallsub{display:none!important}
+.tilegrid.layout-list .tile .emo{top:50%;left:16px;transform:translateY(-50%);font-size:34px;animation:none}
+.tilegrid.layout-list .tile .ov{background:linear-gradient(90deg,#02061759,#020617e6);padding:12px 14px 12px 68px;justify-content:center}
+.tilegrid.layout-list .tile .ov b{font-size:clamp(16px,4.4vw,20px);line-height:1.25;overflow-wrap:anywhere;padding-right:52px}
+.tilegrid.layout-list .tile .ov span{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.tilegrid.layout-list .tile .cnt{top:10px;right:10px;font-size:11px;padding:3px 8px}
+
+/* Module interiors = topic home screens */
+.modquick{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:12px 0}
+.modquick button{position:relative;overflow:hidden;border:1px solid var(--bd);border-radius:17px;padding:14px 12px;background:var(--card);color:var(--tx);text-align:left;cursor:pointer;transition:.2s;font:inherit}
+.modquick button:hover{transform:translateY(-3px);border-color:#22d3ee88}
+.modquick b{display:block;font-size:15px;margin:5px 0 2px}
+.modquick span{font-size:12.5px;color:var(--mut);line-height:1.45;display:block}
+.modquick .qi{font-size:25px}
+.explbox{border:1px solid #facc1566;background:linear-gradient(135deg,#facc1514,#22d3ee10);border-radius:17px;padding:14px 16px;margin:12px 0;line-height:1.75}
+.secttl{margin:24px 0 4px;font-size:clamp(18px,3.6vw,23px)}
+.promptmini{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border:1px dashed #a855f788;border-radius:15px;padding:11px 13px;margin:12px 0;background:#a855f70d}
+.promptmini .pm-t{flex:1;min-width:170px;font-size:14px;line-height:1.5}
+.promptmini .btn{padding:8px 14px;font-size:14px}
+.modnav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.modnav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 13px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700}
+@media(max-width:480px){.modquick{grid-template-columns:1fr 1fr}.slider .cap{padding:36px 44px 32px 14px}}
+
+/* Compact smart search + clear notification button */
+.hsearch{flex:0 1 132px;max-width:132px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:2px 4px 2px 9px;transition:.25s}
+.hsearch:focus-within{flex-basis:178px;max-width:178px;border-color:#22d3ee99;box-shadow:0 0 0 3px #22d3ee22}
+.hsearch .hs-ic{font-size:13px;line-height:1}
+.hsearch input{border:0!important;background:transparent!important;padding:5px 4px!important;font-size:13px;min-width:0}
+.hsearch input:focus{outline:none}
+.notifbtn{position:relative;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;background:linear-gradient(135deg,#facc1522,#ec489922);border-color:#facc1577}
+.notifbtn:hover{border-color:#facc15;transform:translateY(-1px)}
+.nb-label{font-size:11.5px;font-weight:800}
+.nb-badge{position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;border:2px solid #050b24}
+.nb-badge.hidden{display:none}
+@media(max-width:560px){.hsearch{flex-basis:104px;max-width:104px}.hsearch:focus-within{flex-basis:150px;max-width:150px}.nb-label{font-size:10.5px}.notifbtn{padding:6px 8px}}
+</style><meta name="description" content="Career BD / Scholarship BD — Bangladesh students der jonno scholarship, United Nations, government job, remote job o visa guideline ek jaygay. Fully funded scholarship, official link o A-to-Z guideline.">
+<meta name="keywords" content="Career BD, Scholarship BD, scholarship Bangladesh, fully funded scholarship, government job Bangladesh, remote job, UN jobs, study abroad guideline">
+<meta property="og:title" content="Career BD | Scholarship BD">
+<meta property="og:description" content="Scholarship, UN, government job, remote job o visa guideline — sob ek jaygay, Bangladeshi student der jonno.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://careerbd.onrender.com/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://careerbd.onrender.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Career BD","alternateName":"Scholarship BD","url":"https://careerbd.onrender.com/","inLanguage":["bn","en"],"description":"Scholarship, UN, government and remote job guideline platform for Bangladeshi students."}</script>
+</head><body>
 <header>
 <button class="hbtn" id="burger" aria-label="Menu">☰</button>
 <button class="logo" onclick="go('home')"><span class="cap">🎓</span><span><b>STUDY ERA</b><small>LEARN • GROW • ACHIEVE</small></span></button>
 <nav class="top" id="topnav"></nav>
-<div class="hsearch"><input id="headSearch" placeholder="🔎 Search…"></div>
-<button class="hbtn" id="notifBtn" aria-label="Notifications">🔔</button>
+<div class="hsearch" title="খুঁজুন / Search"><span class="hs-ic" aria-hidden="true">🔍</span><input id="headSearch" placeholder="খুঁজুন…" aria-label="খুঁজুন / Search"></div>
+<button class="hbtn notifbtn" id="notifBtn" aria-label="নোটিফিকেশন / Notifications" title="নোটিফিকেশন / Notifications"><span aria-hidden="true">🔔</span><span class="nb-label">নোটিফিকেশন</span><span class="nb-badge hidden" id="notifBadge">0</span></button>
 <button class="hbtn" id="langBtn">EN</button>
 <button class="hbtn" id="themeBtn" aria-label="Light mode">☀️</button>
 <button class="hbtn grad" id="loginBtn">Login</button>
@@ -234,8 +322,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let lang=store('se_lang','bn'),view='home',cat='all',shown=30,quizAns={},quizDone=false;
-let saved=new Set(store('se_saved',[])),tracker=store('se_tracker',{}),docTick=store('se_docs',{}),profile=store('se_profile',{}),planTick=store('se_plan',{}),courseTick=store('se_course',{}),posts=store('se_posts',[]),adminItems=store('se_admin',[]),planner=store('se_planner',[]),notifs=store('se_notifs',[]),settings=store('se_settings',{theme:'auto',notif:true,alertCats:['scholarship'],interests:[]}),alerts=new Set(store('se_alerts',[]));
-if(!settings.theme)settings.theme='auto';if(!Array.isArray(settings.interests))settings.interests=[];if(!Array.isArray(settings.alertCats))settings.alertCats=['scholarship'];
+let saved=new Set(store('se_saved',[])),tracker=store('se_tracker',{}),docTick=store('se_docs',{}),profile=store('se_profile',{}),planTick=store('se_plan',{}),courseTick=store('se_course',{}),posts=store('se_posts',[]),adminItems=store('se_admin',[]),planner=store('se_planner',[]),notifs=store('se_notifs',[]),settings=store('se_settings',{theme:'auto',notif:true,alertCats:['scholarship'],interests:[],layout:'big',photoSpeed:'slow'}),alerts=new Set(store('se_alerts',[]));
+if(!settings.theme)settings.theme='auto';if(!Array.isArray(settings.interests))settings.interests=[];if(!Array.isArray(settings.alertCats))settings.alertCats=['scholarship'];if(!['big','small','list'].includes(settings.layout))settings.layout='big';if(!['slow','medium','off'].includes(settings.photoSpeed))settings.photoSpeed='slow';
 const bn=()=>lang==='bn',L=(a,b)=>bn()?a:b;
 const MODS=[
 ['scholarship','🏆','linear-gradient(135deg,#f59e0b,#facc15)','Scholarship Era','স্কলারশিপ','দেশে-বিদেশে পড়ার সুযোগ • খরচ সরকার/বিশ্ববিদ্যালয় দেবে','Study at home & abroad • costs covered by government/university','✈️','যোগ্যতা → ডকুমেন্ট → আবেদন'],
@@ -387,7 +475,7 @@ function filtered(){const q=($('#q')?.value||'').toLowerCase(),country=$('#fCoun
  return list}
 function exploreHTML(title,sub){const countries=[...new Set(allItems().map(d=>d.c).filter(Boolean))].sort();
  const subjects=[...new Set(DATA.flatMap(d=>d.subj||[]))].sort();
- return `<h2 class="sec">${title}</h2><p class="sub">${sub}</p>
+ return `<h2 class="sec" id="modlist">${title}</h2><p class="sub">${sub}</p>
  <div class="tabs">${CATS.map(c=>`<button class="${cat===c[0]?'on':''}" onclick="cat='${c[0]}';shown=30;render()">${c[1]} ${L(c[2],c[3])}</button>`).join('')}</div>
  <div class="layout"><aside class="filters"><b>🎛️ ${L('ফিল্টার','Filters')}</b>
  <label>${L('খুঁজুন','Search')}</label><input id="q" placeholder="Harvard, DAAD, remote…" oninput="shown=30;drawCards()">
@@ -455,7 +543,8 @@ function homeHTML(){const soon=allItems().filter(d=>daysLeft(d)!==null&&daysLeft
  return ` <h2 class="sec">🌈 ${L('সব','All')} <span class="g">Era</span> ${L('মডিউল','Modules')}</h2>
  
  <div class="trustbar"><span>🏛️ ${L('গোছানো ও সহজ','Organized & simple')}</span><span>✔ ${L('অফিসিয়াল লিংক','Official links')}</span><span>🇧🇩 ${L('সহজ বাংলা গাইডলাইন','Simple Bengali guideline')}</span><span>🛡️ ${L('ভুয়া দাবি নয়','No fake claims')}</span></div>
- <div class="tilegrid">${MODS.map(m=>{const cnt={jobs:countCat('remote')+countCat('un'),remote:countCat('remote'),scholarship:countCat('scholarship'),un:countCat('un'),global:countCat('visa'),rec:allItems().length,course:COURSES.length}[m[0]];
+ <div class="layoutswitch" role="tablist" aria-label="${L('Home দেখতে কেমন হবে','Home layout')}">${[['big','🖼️ '+L('বড় Tile','Big Tile')],['small','🔲 '+L('ছোট Icon','Small Icon')],['list','☰ List']].map(([m,t])=>`<button type="button" role="tab" aria-selected="${(settings.layout||'big')===m}" class="${(settings.layout||'big')===m?'on':''}" onclick="setLayoutMode('${m}')">${t}</button>`).join('')}</div>
+  <div class="tilegrid layout-${settings.layout||'big'}">${MODS.map(m=>{const cnt={jobs:countCat('remote')+countCat('un'),remote:countCat('remote'),scholarship:countCat('scholarship'),un:countCat('un'),global:countCat('visa'),rec:allItems().length,course:COURSES.length}[m[0]];
  const TL={jobs:'সরকারি Job — Police, BCS, Bank',remote:'Remote Job — ঘরে বসে কাজ',study:'Study Era — পড়াশোনা',scholarship:'Scholarship — দেশে-বিদেশে পড়ুন',un:'United Nations — UN ও আন্তর্জাতিক',ai:'AI সহকারী — প্রশ্ন করুন',course:'Course Era — ফ্রি কোর্স',result:'Result Era — রেজাল্ট ও রুটিন',news:'News & Notice — খবর ও নোটিশ',global:'Global Era — দেশ, বিশ্ববিদ্যালয়, ভিসা',campus:'Campus Era — ক্যাম্পাস',community:'Student Community — শিক্ষার্থী কমিউনিটি',future:'Future Era — ভবিষ্যৎ পরিকল্পনা',rec:'Recommendations — আপনার জন্য',tools:'More Tools — আরও টুলস'};
  const EXPL={
  scholarship:['Fully Funded মানে পড়া, থাকা-খাওয়ার খরচ সরকার/বিশ্ববিদ্যালয় দেবে • IELTS ছাড়াও অনেক সুযোগ • অফিসিয়াল লিংকে আবেদন','Fully Funded means tuition, housing & food are covered • many options without IELTS • apply on official links'],
@@ -474,10 +563,11 @@ function homeHTML(){const soon=allItems().filter(d=>daysLeft(d)!==null&&daysLeft
  rec:['আপনার প্রোফাইল ও পছন্দ অনুযায়ী সুযোগ সাজানো • কেন মিলছে তা কারণসহ দেখায় • ভুয়া % বা admission chance নয়','Opportunities sorted by your profile & interests • shows match reasons • no fake % or admission chance'],
  tools:['CV Builder, GPA Calculator, Study Planner, ক্যালেন্ডার আর Document Checklist • সব নিজের ফোনেই কাজ করে, তথ্য ফোনে save থাকে','CV Builder, GPA Calculator, Study Planner, calendar & document checklist • all work on your phone, data saves locally']};
  const BORD={scholarship:'#facc15',un:'#38bdf8',jobs:'#e879f9',remote:'#22d3ee',study:'#38bdf8',ai:'#c084fc',course:'#fb923c',result:'#60a5fa',news:'#34d399',global:'#818cf8',campus:'#a3e635',community:'#f472b6',future:'#2dd4bf',rec:'#fbbf24',tools:'#7dd3fc'};
+ const SHORT={scholarship:['Fully Funded','Fully Funded'],un:['UNDP • UNICEF • UNV','UNDP • UNICEF • UNV'],jobs:['Police • BCS • Bank','Police • BCS • Bank'],remote:['বাসা থেকে কাজ','Work from home'],study:['বই • নোট • MCQ','Books • Notes • MCQ'],ai:['প্রশ্ন করুন','Ask questions'],course:['ফ্রি কোর্স • লেসন','Free courses • Lessons'],result:['রেজাল্ট • রুটিন','Results • Routines'],news:['খবর • নোটিশ','News • Notices'],global:['দেশ • বিশ্ববিদ্যালয় • ভিসা','Countries • Visa'],campus:['কলেজ • বিভাগ','College • Departments'],community:['আলোচনা • প্রশ্ন','Discussion • Questions'],future:['রোডম্যাপ • স্কিল','Roadmap • Skills'],rec:['প্রোফাইল অনুযায়ী','Matched to you'],tools:['CV • GPA • প্ল্যানার','CV • GPA • Planner']};
  const top=m[0]==='scholarship';
  return `<button class="tile tile-wide" style="border-color:${BORD[m[0]]||'#22d3ee'}" onclick="go('${m[0]}')" aria-label="${m[3]}">${tileImgs(TILESETS[m[0]],m[3])}<span class="tint" style="background:${m[2]}"></span>
  <span class="emo">${m[1]}</span>${top?`<span class="prio">⭐ ${L('সবচেয়ে গুরুত্বপূর্ণ','Top Priority')}</span>`:''}<span class="cnt">${cnt?cnt+' '+L('টি','items'):'A-to-Z'}</span>
- <span class="ov"><b>${bn()?(TL[m[0]]||m[3]):(top?'Scholarships — Study at Home & Abroad':m[3])}</b><span>${L(m[5],m[6])} · ${esc(m[8])}</span><span class="expl">${L(EXPL[m[0]][0],EXPL[m[0]][1])}</span></span></button>`}).join('')}</div>
+ <span class="ov"><b>${bn()?(TL[m[0]]||m[3]):(top?'Scholarships — Study at Home & Abroad':m[3])}</b><span>${L(m[5],m[6])} · ${esc(m[8])}</span><span class="expl">${L(EXPL[m[0]][0],EXPL[m[0]][1])}</span><span class="smalltitle">${bn()?m[4]:m[3]}</span><span class="smallsub">${L((SHORT[m[0]]||[])[0]||'', (SHORT[m[0]]||[])[1]||'')}</span></span></button>`}).join('')}</div>
 
  ${introHTML()}<div class="ticker" aria-label="updates"><div>${('<b>✨ STUDY ERA</b> · '+L('যাচাই করা তথ্য','Verified info')+' · 🏆 '+countCat('scholarship')+' '+L('স্কলারশিপ','scholarships')+' · 💻 '+countCat('remote')+' '+L('রিমোট জব','remote jobs')+' · 🏛️ '+countCat('un')+' UN · 🛂 '+countCat('visa')+' '+L('ভিসা গাইড','visa guides')+' · 🧭 A-to-Z '+L('গাইডলাইন','guideline')+' · 🛡️ '+L('অফিসিয়াল লিংক যাচাই করুন','Verify official links')+' &nbsp;&nbsp; ').repeat(2)}</div></div><div class="stats">
  <div class="stat"><b class="count" data-n="${allItems().length}">0</b><div>${L('যাচাই করা এন্ট্রি','Verified entries')}</div></div>
@@ -499,18 +589,57 @@ function courseCard(c,i){const done=[0,1,2].filter(x=>courseTick[i+'_'+x]).lengt
  <span>${L(c[4],c[5])}</span><span class="pill g">${c[3]}</span>
  <div class="progress" style="margin:9px 0"><i style="width:${done/3*100}%"></i></div>
  <span>${done}/3 ${L('লেসন শেষ','lessons done')}</span><span class="go"><button class="btn ghost" onclick="go('course')">${L('কোর্স খুলুন','Open course')}</button></span></div>`}
-function guidePanel(topic){return `<div class="panel"><h3>🧭 ${L('A-to-Z গাইডলাইন','A-to-Z Guideline')} — ${esc(topic)}</h3>
+function guidePanel(topic){return `<div class="panel" id="azguide"><h3>🧭 ${L('A-to-Z গাইডলাইন','A-to-Z Guideline')} — ${esc(topic)}</h3>
  <ol style="line-height:1.9"><li>${L('প্রথমে অফিসিয়াল তথ্য/সার্কুলার পড়ুন','First read the official information/circular')}</li>
  <li>${L('যোগ্যতা ও ডকুমেন্ট মিলিয়ে দেখুন','Match eligibility and documents')}</li>
  <li>${L('ধাপে ধাপে প্রস্তুতি নিন, checklist টিক দিন','Prepare step by step, tick the checklist')}</li>
  <li>${L('অফিসিয়াল পোর্টালেই আবেদন/submit করুন','Apply/submit only on the official portal')}</li>
  <li>${L('Confirmation save করে Tracker-এ রাখুন','Save confirmation in your Tracker')}</li></ol>
- <div class="row"><button class="btn gold" onclick="copyGuidePrompt('${esc(topic)}')">🤖 ${L('AI Prompt Copy করুন','Copy AI Prompt')}</button>
- <button class="btn ghost" onclick="go('ai')">AI Era</button></div></div>`}
+ <div class="promptmini"><span class="pm-t">🤖 <b>${L('ছোট Copy Prompt','Short Copy Prompt')}</b> — ${L('copy করে ChatGPT/Gemini-তে paste করলেই এই বিষয়ের পুরো গাইড পাবেন','copy & paste into ChatGPT/Gemini for a full guide on this topic')}</span>
+ <button class="btn gold" onclick="copyGuidePrompt('${esc(topic)}')">📋 Copy</button>
+ <button class="btn ghost" onclick="go('ai')">AI ${L('সহকারী','Assistant')}</button></div></div>`}
 function copyGuidePrompt(topic){const txt=`Act as my professional advisor. Topic: ${topic} (via STUDY ERA).\nআমার প্রোফাইল: শিক্ষা ${profile.edu||'[শিক্ষা]'}, বিষয় ${profile.subject||'[বিষয়]'}, লক্ষ্য ${profile.goal||'[লক্ষ্য]'}।\nTASK: সহজ বাংলায় A-to-Z গাইডলাইন দিন — এটা কী, যোগ্যতা, ডকুমেন্ট, ধাপে ধাপে প্রক্রিয়া, অফিসিয়াল লিংক যাচাই, প্রস্তুতির পরিকল্পনা, ভুল এড়ানো, fraud সতর্কতা, শেষে action checklist। তথ্য বানাবেন না, গ্যারান্টি দেবেন না, password/OTP চাইবেন না, আমার অনুমতি ছাড়া submit/pay করবেন না। অফিসিয়াল সোর্সই প্রধান।`;
  copyText(txt);alert(L('✅ Prompt copy হয়েছে — ChatGPT/Gemini/Muse-এ paste করুন।','✅ Prompt copied — paste into ChatGPT/Gemini/Muse.'))}
-function modHead(id){const m=MODS.find(x=>x[0]===id);return moduleBanner(id)+`<h2 class="sec">${m[1]} ${m[3]} <span class="g">· ${L(m[4],m[3])}</span></h2><p class="sub">${L(m[5],m[6])} · ${esc(m[8])}</p>
- <div class="trustbar"><span>✔ ${L('অফিসিয়াল লিংক','Official links')}</span><span>🇧🇩 ${L('সহজ বাংলা','Simple Bengali')}</span><span>🧭 A-to-Z</span></div>`}
+const MODEXPL={
+ scholarship:['Fully Funded মানে পড়া, থাকা-খাওয়ার খরচ সরকার/বিশ্ববিদ্যালয় দেবে • IELTS ছাড়াও অনেক সুযোগ • অফিসিয়াল লিংকে আবেদন','Fully Funded means tuition, housing & food are covered • many options without IELTS • apply on official links'],
+ un:['UNDP, UNICEF, UNV, WHO, UNESCO-তে কাজ ও volunteering সুযোগ • বাংলাদেশ থেকে আবেদন করা যায় এমন এন্ট্রি • যোগ্যতা মিলিয়ে অফিসিয়াল লিংকে আবেদন','Work & volunteering at UNDP, UNICEF, UNV, WHO, UNESCO • entries open to Bangladeshis • match eligibility, apply on official links'],
+ jobs:['Police, BCS, Bank, প্রাইমারি শিক্ষকসহ সরকারি নিয়োগ • শুধু অফিসিয়াল সার্কুলার ও পোর্টাল • ভুয়া বিজ্ঞপ্তি বা টাকার দাবি থেকে সতর্ক থাকুন','Govt recruitment incl. Police, BCS, Bank, Primary Teacher • official circulars & portals only • beware fake notices & money demands'],
+ remote:['ঘরে বসে বাংলাদেশ থেকে আন্তর্জাতিক কোম্পানিতে কাজ • বেতন ও শর্ত অফিসিয়াল পেজে যাচাই করুন • আগাম টাকা চাইলে প্রতারণা হতে পারে','Work for international companies from home in Bangladesh • verify pay & terms on the official page • upfront money demands may be fraud'],
+ study:['বই, নোট, MCQ, সাজেশন আর বিগত প্রশ্ন এক জায়গায় • নমুনা MCQ কুইজ এখনই খেলুন • DEMO নমুনা স্পষ্টভাবে চিহ্নিত','Books, notes, MCQ, suggestions & past questions in one place • try the sample MCQ quiz • demo samples clearly marked'],
+ ai:['প্রশ্ন করুন, সহজ বাংলায় উত্তর বুঝুন • যেকোনো সুযোগের Copy Master Prompt এখান থেকে নিন • AI-এর উত্তর অফিসিয়াল সাইটে যাচাই করুন','Ask questions, understand in simple Bengali • get Copy Master Prompts for any opportunity • verify AI answers on official sites'],
+ course:['ফ্রি কোর্স ও skill শেখার লেসন • কোন লেসন শেষ করেছেন তা নিজের ফোনে save থাকে • DEMO কোর্স স্পষ্টভাবে চিহ্নিত','Free courses & skill lessons • completed lessons save on your phone • demo courses clearly marked'],
+ result:['NU রেজাল্ট, পরীক্ষার রুটিন আর ভর্তি নোটিশ • শুধু অফিসিয়াল লিংক থেকে দেখুন • ভুয়া রেজাল্ট সাইট থেকে সতর্ক থাকুন','NU results, exam routines & admission notices • official links only • beware fake result sites'],
+ news:['শিক্ষা সংবাদ আর অফিসিয়াল নোটিশ এক জায়গায় • তারিখ ও তথ্য অফিসিয়াল সোর্সে যাচাই করুন • গুজব নয়, যাচাই করা খবর','Education news & official notices in one place • verify dates on official sources • verified news, not rumours'],
+ global:['দেশ অনুযায়ী বিশ্ববিদ্যালয় আর স্টুডেন্ট ভিসা গাইড • কোন দেশে কী লাগবে সহজ বাংলায় • অফিসিয়াল তথ্য যাচাই করে এগোন','Universities & student visa guides by country • what each country needs, in simple Bengali • verify official info first'],
+ campus:['কলেজের তথ্য, বিভাগ আর ক্যাম্পাস পরিচিতি • শিক্ষার্থীদের উদ্যোগে তৈরি, কলেজের অফিসিয়াল সাইট নয় • ভার্চুয়াল ট্যুরের ধারণা ভিতরে','College info, departments & campus introduction • student initiative, not the official college site • virtual tour idea inside'],
+ community:['শিক্ষার্থীদের আলোচনা, প্রশ্ন আর সহযোগিতা • DEMO-তে local পোস্ট, ভুয়া user নেই • ব্যক্তিগত তথ্য বা password শেয়ার করবেন না','Student discussion, questions & collaboration • local demo posts, no fake users • never share personal info or passwords'],
+ future:['ক্যারিয়ার রোডম্যাপ, skill development আর উদ্যোক্তা পরিকল্পনা • লক্ষ্য ঠিক করে ধাপে ধাপে এগোন • নিজের পরিকল্পনা ফোনে save থাকে','Career roadmap, skill development & entrepreneurship planning • set goals, move step by step • your plan saves on your phone'],
+ rec:['আপনার প্রোফাইল ও পছন্দ অনুযায়ী সুযোগ সাজানো • কেন মিলছে তা কারণসহ দেখায় • ভুয়া % বা admission chance নয়','Opportunities sorted by your profile & interests • shows match reasons • no fake % or admission chance'],
+ tools:['CV Builder, GPA Calculator, Study Planner, ক্যালেন্ডার আর Document Checklist • সব নিজের ফোনেই কাজ করে, তথ্য ফোনে save থাকে','CV Builder, GPA Calculator, Study Planner, calendar & document checklist • all work on your phone, data saves locally']};
+const MODQUICK={
+ scholarship:[['🔜','আসন্ন Deadline','Coming soon',"document.getElementById('modlist')?.scrollIntoView({behavior:'smooth'})"],['🎛️','ফিল্টার করে খুঁজুন','Filter & search',"document.getElementById('modlist')?.scrollIntoView({behavior:'smooth'})"],['🔔','Deadline Alert','Deadline alerts',"go('alerts')"],['⭐','আপনার জন্য','For you',"go('rec')"]],
+ un:[['🏛️','UN সুযোগের তালিকা','UN opportunities',"document.getElementById('modlist')?.scrollIntoView({behavior:'smooth'})"],['⭐','প্রোফাইল মিল','Profile match',"go('rec')"],['📌','Tracker','Tracker',"go('dashboard')"],['🌍','দেশ অনুযায়ী','By country',"go('global')"]],
+ jobs:[['🏛️','সরকারি ধরন','Govt job types',"window.scrollTo({top:520,behavior:'smooth'})"],['💻','Remote Job','Remote jobs',"go('remote')"],['⭐','আপনার জন্য','For you',"go('rec')"],['📄','CV তৈরি','CV builder',"go('tools')"]],
+ remote:[['🎛️','খুঁজুন ও ফিল্টার','Search & filter',"document.getElementById('modlist')?.scrollIntoView({behavior:'smooth'})"],['⭐','প্রোফাইল মিল','Profile match',"go('rec')"],['📌','Save ও Tracker','Saved & tracker',"go('dashboard')"],['🎬','Skill শিখুন','Learn skills',"go('course')"]],
+ study:[['🧠','MCQ কুইজ','MCQ quiz',"window.scrollTo({top:620,behavior:'smooth'})"],['🎬','কোর্স','Courses',"go('course')"],['📊','রেজাল্ট','Results',"go('result')"],['🛠️','Study Planner','Study planner',"go('tools')"]],
+ ai:[['🤖','প্রশ্ন করুন','Ask a question',"document.getElementById('aiQ')?.focus()"],['🏆','স্কলারশিপ Prompt','Scholarship prompts',"go('scholarship')"],['💻','Remote Prompt','Remote prompts',"go('remote')"],['🧭','A-to-Z গাইড','A-to-Z guide',"document.getElementById('azguide')?.scrollIntoView({behavior:'smooth'})"]],
+ course:[['📚','পড়াশোনা','Study',"go('study')"],['🚀','ক্যারিয়ার পরিকল্পনা','Career plan',"go('future')"],['💻','Remote Job','Remote jobs',"go('remote')"],['🧠','MCQ প্র্যাকটিস','MCQ practice',"go('study')"]],
+ result:[['📰','নোটিশ','Notices',"go('news')"],['🏫','ক্যাম্পাস','Campus',"go('campus')"],['🧮','GPA হিসাব','GPA calculator',"go('tools')"],['📚','পড়াশোনা','Study',"go('study')"]],
+ news:[['📊','রেজাল্ট','Results',"go('result')"],['💼','চাকরির সার্কুলার','Job circulars',"go('jobs')"],['🏆','স্কলারশিপ Deadline','Scholarship deadlines',"go('scholarship')"],['🔔','Alert','Alerts',"go('alerts')"]],
+ global:[['🏆','স্কলারশিপ','Scholarships',"go('scholarship')"],['🛂','ভিসা গাইড','Visa guides',"document.getElementById('modlist')?.scrollIntoView({behavior:'smooth'})"],['🏛️','UN ও আন্তর্জাতিক','UN & international',"go('un')"],['🚀','ভবিষ্যৎ পরিকল্পনা','Future plan',"go('future')"]],
+ campus:[['📊','রেজাল্ট ও রুটিন','Results & routine',"go('result')"],['📰','নোটিশ','Notices',"go('news')"],['👥','Community','Community',"go('community')"],['📚','পড়াশোনা','Study',"go('study')"]],
+ community:[['📚','পড়াশোনা','Study',"go('study')"],['🏫','ক্যাম্পাস','Campus',"go('campus')"],['🤖','AI সহকারী','AI assistant',"go('ai')"],['🚀','ক্যারিয়ার','Career',"go('future')"]],
+ future:[['🏆','স্কলারশিপ','Scholarships',"go('scholarship')"],['🎬','Skill কোর্স','Skill courses',"go('course')"],['💻','Remote Job','Remote jobs',"go('remote')"],['📄','CV তৈরি','CV builder',"go('tools')"]],
+ rec:[['👤','প্রোফাইল পূরণ','Fill profile',"go('dashboard')"],['🏆','সব স্কলারশিপ','All scholarships',"go('scholarship')"],['💻','Remote Job','Remote jobs',"go('remote')"],['🔔','Deadline Alert','Deadline alerts',"go('alerts')"]],
+ tools:[['🧮','GPA Calculator','GPA calculator',"window.scrollTo({top:520,behavior:'smooth'})"],['📄','CV Builder','CV builder',"window.scrollTo({top:900,behavior:'smooth'})"],['📚','Study Planner','Study planner',"go('study')"],['📌','Dashboard','Dashboard',"go('dashboard')"]]};
+function modHead(id){const m=MODS.find(x=>x[0]===id);const q=MODQUICK[id]||[];
+ return moduleBanner(id)+`<div class="modnav"><button onclick="go('home')">🏠 ${L('হোম','Home')}</button><span style="align-self:center;color:var(--mut)">›</span><button aria-current="page">${m[1]} ${L(m[4],m[3])}</button></div>
+ <h2 class="sec">${m[1]} ${m[3]} <span class="g">· ${L(m[4],m[3])}</span></h2><p class="sub">${L(m[5],m[6])} · ${esc(m[8])}</p>
+ <div class="trustbar"><span>✔ ${L('অফিসিয়াল লিংক','Official links')}</span><span>🇧🇩 ${L('সহজ বাংলা','Simple Bengali')}</span><span>🧭 A-to-Z</span><span>🖼️ ${L('ছবি ধীরে বদলায়','Photos change slowly')}</span></div>
+ <div class="explbox">💡 <b>${L('সহজ কথায়','In simple words')}:</b> ${L((MODEXPL[id]||['',''])[0],(MODEXPL[id]||['',''])[1])}</div>
+ <h3 class="secttl">⚡ ${L('এই বিভাগে যা যা আছে','Inside this section')}</h3>
+ <div class="modquick">${q.map(x=>`<button onclick="${x[3]}"><span class="qi">${x[0]}</span><b>${L(x[1],x[2])}</b><span>${L('চাপ দিলেই ওই অংশে যাবেন','Tap to jump there')} →</span></button>`).join('')}
+ <button onclick="document.getElementById('azguide')?.scrollIntoView({behavior:'smooth'})"><span class="qi">🧭</span><b>A-to-Z ${L('গাইডলাইন','Guideline')}</b><span>${L('ধাপে ধাপে + ছোট Copy Prompt','Step by step + short Copy Prompt')} →</span></button></div>`}
 function studyHTML(){return modHead('study')+`
  <div class="grid">${[['📕','বই ও PDF','Books & PDF','DEMO নমুনা তালিকা — আসল বই অফিসিয়াল/লাইব্রেরি থেকে নিন'],['📝','নোট','Notes','বিষয়ভিত্তিক নোট সাজানোর জায়গা (local)'],['🎯','সাজেশন','Suggestions','পরীক্ষার আগে গুরুত্বপূর্ণ অধ্যায়'],['📄','বিগত প্রশ্ন','Past Questions','অনুশীলনের জন্য প্রশ্নের ধরন'],['🧠','MCQ প্র্যাকটিস','MCQ Practice','নিচে নমুনা কুইজ — এখনই খেলুন'],['📅','রুটিন প্ল্যান','Routine Plan','Tools-এ study planner']].map(x=>`<div class="mod"><span class="scene"><span>${L('পড়ুন → অনুশীলন','Read → Practice')}</span><b>${x[0]}</b><i></i></span><b>${L(x[1],x[2])}</b><span>${x[3]}</span></div>`).join('')}</div>
  <div class="panel"><h3>🧠 MCQ ${L('নমুনা কুইজ (DEMO)','Sample Quiz (DEMO)')}</h3>
@@ -723,12 +852,13 @@ function tileImgs(keys,alt){const ks=(keys||['hero']).filter(k=>PHOTOS[k]);const
  +`<span class="dots2" aria-hidden="true">${use.map((k,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</span>`}
 let tileTimers=[];
 function initTileSlides(){tileTimers.forEach(clearInterval);tileTimers=[];
+ if(settings.photoSpeed==='off')return;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  document.querySelectorAll('.tile').forEach((tile,ti)=>{const imgs=tile.querySelectorAll('.timg'),dots=tile.querySelectorAll('.dots2 i');
   if(imgs.length<2)return;let idx=0,paused=false;
   tile.addEventListener('pointerenter',()=>paused=true);tile.addEventListener('pointerleave',()=>paused=false);
   tile.addEventListener('pointerdown',()=>paused=true);tile.addEventListener('focus',()=>paused=true);tile.addEventListener('blur',()=>paused=false);
-  const period=8000+(ti%5)*250; // 8-9s each, staggered: tiles never all change at once
+  const period=(settings.photoSpeed==='medium'?5000:8000)+(ti%5)*250; // slow 8-9s / medium 5-6s, staggered: tiles never all change at once
   const start=setTimeout(()=>{const iv=setInterval(()=>{if(paused||document.hidden)return;
     imgs[idx].classList.remove('on');if(dots[idx])dots[idx].classList.remove('on');
     idx=(idx+1)%imgs.length;imgs[idx].classList.add('on');if(dots[idx])dots[idx].classList.add('on')},period);
@@ -746,20 +876,24 @@ function setSlide(id,i){const el=document.getElementById(id);if(!el)return;const
  slideIdx=(i+slides.length)%slides.length;slides.forEach((s,x)=>s.classList.toggle('on',x===slideIdx));dots.forEach((s,x)=>s.classList.toggle('on',x===slideIdx))}
 function moveSlide(id,d){setSlide(id,slideIdx+d)}
 function startSlider(id){clearInterval(slideTimer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- slideTimer=setInterval(()=>{const el=document.getElementById(id);if(el&&!document.hidden)moveSlide(id,1)},4500)}
+ if(settings.photoSpeed==='off')return;slideTimer=setInterval(()=>{const el=document.getElementById(id);if(el&&!document.hidden)moveSlide(id,1)},settings.photoSpeed==='medium'?5500:8500)}
 function homeSlides(){const soon=allItems().filter(d=>daysLeft(d)!==null&&daysLeft(d)>=0).sort((x,y)=>daysLeft(x)-daysLeft(y)).slice(0,3);
  const slides=[{img:PHOTOS.hero,alt:'Students celebrating graduation (licensed photo)',tag:'🎓 STUDY ERA',title:L('শেখো, এগিয়ে যাও, গড়ে তোলো নিজের ভবিষ্যৎ','Learn, Grow, Achieve'),sub:L('স্কলারশিপ, চাকরি, কোর্স, রেজাল্ট — সহজ বাংলায় A-to-Z গাইডলাইন','Scholarships, jobs, courses, results — A-to-Z in simple Bengali'),onclick:"go('scholarship')"}];
  soon.forEach((d,ri)=>slides.push({img:PHOTOS[['schol2','campus2','hero'][ri%3]]||PHOTOS.hero,alt:'Opportunity photo',tag:'⏰ '+L('Deadline','Deadline')+' · '+(d.dlt||''),title:bn()?(d.bn||d.n):d.n,sub:d.c+' · '+daysLeft(d)+L(' দিন বাকি',' days left'),onclick:`openDetails('${d.id}')`}));
  slides.push({img:PHOTOS.remote,alt:'Remote work photo',tag:'💻 Remote Jobs',title:L('ঘরে বসে আন্তর্জাতিক কাজ','International work from home'),sub:countCat('remote')+L('টি যাচাই করা রিমোট সুযোগ',' verified remote opportunities'),onclick:"go('remote')"});
  return slides}
 function moduleBanner(id){const m=MODS.find(x=>x[0]===id);if(!m)return'';
- const rel=allItems().filter(d=>id==='scholarship'?d.cat==='scholarship':id==='remote'?d.cat==='remote':id==='jobs'?(d.cat==='remote'||d.cat==='govt'):id==='un'?d.cat==='govt':id==='global'?d.cat==='visa':false)
-  .sort((x,y)=>(x.dl||'9999')<(y.dl||'9999')?-1:1).slice(0,2);
- const slides=[{img:PHOTOS[(TILESETS[id]||['hero'])[0]]||PHOTOS.hero,alt:m[3]+' photo (licensed)',tag:m[1]+' '+m[3],title:L(m[4],m[3]),sub:L(m[5],m[6])+' · '+m[8]}];
- rel.forEach((d,ri)=>slides.push({img:PHOTOS[(TILESETS[id]||['hero'])[(ri+1)%(TILESETS[id]||['hero']).length]]||PHOTOS.hero,alt:'Opportunity photo',tag:'⏰ '+(d.dlt||''),title:bn()?(d.bn||d.n):d.n,sub:d.c,onclick:`openDetails('${d.id}')`}));
+ const keys=(TILESETS[id]||['hero']).filter(k=>PHOTOS[k]);const ks=keys.length?keys:['hero'];
+ const rel=allItems().filter(d=>id==='scholarship'?d.cat==='scholarship':id==='remote'?d.cat==='remote':id==='jobs'?(d.cat==='remote'||d.cat==='govt'):id==='un'?d.cat==='govt':id==='global'?d.cat==='visa':id==='rec'?true:false)
+  .sort((x,y)=>(x.dl||'9999')<(y.dl||'9999')?-1:1).slice(0,1);
+ const slides=[
+  {img:PHOTOS[ks[0]],alt:m[3]+' photo (licensed)',tag:m[1]+' '+m[3],title:L(m[4],m[3])+' — '+L('এই বিভাগের হোম','this section\'s home'),sub:L(m[5],m[6])},
+  {img:PHOTOS[ks[1%ks.length]],alt:'Related photo (licensed)',tag:'💡 '+L('সহজে বুঝুন','Understand easily'),title:L(m[4],m[3]),sub:L((MODEXPL[id]||['',''])[0],(MODEXPL[id]||['',''])[1])},
+  {img:PHOTOS[ks[2%ks.length]],alt:'Related photo (licensed)',tag:'🧭 A-to-Z',title:esc(m[8]),sub:L('নিচে ধাপে ধাপে গাইডলাইন, তালিকা আর ছোট Copy Prompt আছে','Step-by-step guideline, list and a short Copy Prompt are below')}];
+ rel.forEach(d=>slides.splice(2,0,{img:PHOTOS[ks[1%ks.length]],alt:'Opportunity photo',tag:'⏰ '+(d.dlt||L('আসন্ন সুযোগ','Upcoming')),title:bn()?(d.bn||d.n):d.n,sub:(d.c||'')+' · '+L('বিস্তারিত দেখতে চাপুন','tap for details'),onclick:`openDetails('${d.id}')`}));
  return sliderHTML('modSlider',slides)}
 function recHTML(){const list=allItems().map(d=>[d,matchInfo(d)]).sort((a,b)=>(b[1].score+interestScore(b[0]))-(a[1].score+interestScore(a[0]))).slice(0,24);
- return `<h2 class="sec">⭐ ${L('আপনার জন্য','For You')} <span class="g">Recommendations</span></h2>
+ return modHead('rec')+`<h2 class="sec" id="modlist">⭐ ${L('আপনার জন্য','For You')} <span class="g">Recommendations</span></h2>
  <p class="sub">${L('প্রোফাইলের সাথে মিল অনুযায়ী সাজানো — local matching, কারণসহ। ভুয়া % বা admission chance নয়।','Sorted by profile match with reasons — local matching, no fake % or admission chance.')}</p>
  ${(!profile.edu&&!profile.level)?`<div class="notice">${L('ভালো recommendation পেতে প্রোফাইল পূরণ করুন (শিক্ষা, স্তর, IELTS, পছন্দের দেশ)।','Fill your profile for better recommendations.')} <button class="btn" onclick="go('dashboard')">${L('প্রোফাইল পূরণ','Fill profile')}</button></div>`:''}
  <div class="cards">${list.map(([d])=>card(d)).join('')}</div>${guidePanel('Recommendations — প্রোফাইল অনুযায়ী সুযোগ')}`}
@@ -821,6 +955,8 @@ function toggleCatAlert(c){settings.alertCats=settings.alertCats||[];const i=set
 function toggleInterest(k){settings.interests=settings.interests||[];const i=settings.interests.indexOf(k);
  i>=0?settings.interests.splice(i,1):settings.interests.push(k);save('se_settings',settings);render()}
 function setThemeMode(m){settings.theme=m;save('se_settings',settings);applyTheme();render()}
+function setLayoutMode(m){settings.layout=m;save('se_settings',settings);render()}
+function setPhotoSpeed(m){settings.photoSpeed=m;save('se_settings',settings);render()}
 function applyTheme(){const dark=settings.theme==='dark'||(settings.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  document.body.classList.toggle('light',!dark);const b=$('#themeBtn');if(b)b.textContent=dark?'☀️':'🌙'}
 function toggleTheme(){setThemeMode(document.body.classList.contains('light')?'dark':'light')}
@@ -845,6 +981,13 @@ function settingsHTML(){const t=settings.theme||'auto';
   ['auto','light','dark'].map(m=>`<button class="chipbtn${t===m?' on':''}" onclick="setThemeMode('${m}')">${m==='auto'?'🔄 Auto':m==='light'?'☀️ Light':'🌙 Dark'}</button>`).join(''))}
  ${row('🌐',L('ভাষা','Language'),bn()?'বাংলা':'English',`<button class="chipbtn" onclick="toggleLang()">${bn()?'English':'বাংলা'}</button>`)}
  </div>
+ <div class="panel"><h3>🏠 ${L('Home সাজানো / Layout','Home Layout')}</h3>
+ <p class="meta">${L('Normal অবস্থায় বড় Tile থাকবে। ভালো না লাগলে ছোট Icon বা List বেছে নিন — সাথে সাথে Home বদলে যাবে, পছন্দ এই ফোনে save থাকবে।','Big Tile is the normal default. If you prefer, choose Small Icon or List — Home changes instantly and your choice saves on this phone.')}</p>
+ ${row('🧩',L('Home দেখতে কেমন হবে','How Home looks'),L('বড় Tile = বিস্তারিত ছবিসহ • ছোট Icon = ২ কলাম রঙিন আইকন • List = সহজ সারি','Big Tile = detailed with photos • Small Icon = 2-column colorful icons • List = simple rows'),
+  [['big','🖼️ '+L('বড় Tile','Big Tile')],['small','🔲 '+L('ছোট Icon','Small Icon')],['list','☰ List']].map(x=>`<button class="chipbtn${(settings.layout||'big')===x[0]?' on':''}" onclick="setLayoutMode('${x[0]}')">${x[1]}</button>`).join(''))}
+ ${row('🖼️',L('ছবি বদলানোর গতি','Photo change speed'),L('Tile-এর ছবি একটা একটা করে বদলায়, সব একসাথে নয়','Tile photos change one by one, never all together'),
+  [['slow','🐢 '+L('ধীরে ৮–৯ সেকেন্ড','Slow 8–9s')],['medium','⏱️ '+L('মাঝারি ৫–৬ সেকেন্ড','Medium 5–6s')],['off','⏸️ '+L('বন্ধ','Off')]].map(x=>`<button class="chipbtn${(settings.photoSpeed||'slow')===x[0]?' on':''}" onclick="setPhotoSpeed('${x[0]}')">${x[1]}</button>`).join(''))}
+ <div class="row" style="margin-top:12px"><button class="btn gold" onclick="go('home')">🏠 ${L('Home-এ দেখুন','See it on Home')}</button></div></div>
  <div class="panel"><h3>🔔 ${L('Notification ও Alert','Notifications & Alerts')}</h3>
  ${row('🔔',L('Notification চালু/বন্ধ','Notifications on/off'),L('Deadline alert Notification Centre-এ দেখাবে','Deadline alerts show in Notification Centre'),
   `<label class="switch"><input type="checkbox" ${settings.notif?'checked':''} onchange="settings.notif=this.checked;save('se_settings',settings);render()"><i></i></label>`)}
@@ -899,21 +1042,55 @@ function socialDemo(p){profile={...profile,account:{email:'',name:(profile.name|
 function logoutDemo(){delete profile.account;save('se_profile',profile);render()}
 /* ---------- Shell ---------- */
 const NAV=[['home','🏠','হোম','Home'],['scholarship','🏆','স্কলারশিপ','Scholarship'],['un','🏛️','United Nations','United Nations'],['jobs','💼','সরকারি Job','Govt Jobs'],['study','📚','পড়াশোনা','Study'],['ai','🤖','AI','AI'],['global','🌍','গ্লোবাল','Global'],['dashboard','📌','Dashboard','Dashboard']];
+function drawerHTML(){
+ const acc=profile.account||null;
+ const item=(v,ic,bn,en)=>`<button class="dr-item ${view===v?'on':''}" onclick="go('${v}')"><span class="di">${ic}</span>${L(bn,en)}</button>`;
+ const sec=t=>`<div class="dr-sec">${t}</div>`;
+ const initials=acc?esc((acc.name||'S').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()):'🎓';
+ const profileCard=acc
+  ?`<div class="dr-profile"><div class="dr-ava">${initials}<i></i></div><div class="dr-pinfo"><b>${esc(acc.name||profile.name||'STUDY ERA User')}</b><span>${esc(acc.email||acc.provider||'')}</span><span>${esc(acc.provider||'')} · DEMO</span></div></div>`
+  :`<div class="dr-profile"><div class="dr-ava">🎓</div><div class="dr-pinfo"><b>${L('স্বাগতম!','Welcome!')}</b><span>${L('Login করলে profile এখানে দেখাবে','Login to see your profile here')}</span></div></div>
+    <div class="dr-auth"><button onclick="loginMode='login';go('login')">Login</button><button onclick="loginMode='register';go('login')">Sign up</button></div>`;
+ const mods=MODS.map(m=>item(m[0],m[1],m[4],m[3])).join('');
+ const alertsN=deadlineAlerts().length;
+ return `<div class="dr-head"><span class="cap">🎓</span><div><b>STUDY ERA</b><small>LEARN • GROW • ACHIEVE</small></div><button class="dr-x" aria-label="Close" onclick="document.getElementById('drawer').classList.remove('open')">✕</button></div>`
+ +profileCard
+ +sec(L('মূল','Main'))
+ +item('home','🏠','হোম','Home')
+ +item('dashboard','👤','আমার অ্যাকাউন্ট','My Account')
+ +item('dashboard','❤️','সেভ করা','Saved')
+ +item('dashboard','🧭','অ্যাপ্লিকেশন ট্র্যাকার','Application Tracker')
+ +item('explore','🔍','সব সুযোগ খুঁজুন','Explore All')
+ +sec(L('Era মডিউল','Era Modules'))
+ +mods
+ +sec(L('অনুশীলন ও Tools','Practice & Tools'))
+ +item('study','✏️','অনুশীলন ও MCQ','Practice & MCQ')
+ +item('course','⚡','কোর্স ও কুইজ','Courses & Quiz')
+ +item('tools','🛠️','CV, GPA ও প্ল্যানার','CV, GPA & Planner')
+ +item('rec','⭐','আপনার জন্য','For You')
+ +sec(L('সাহায্য','Help'))
+ +item('community','👥','কমিউনিটি','Community')
+ +item('alerts','🔔','নোটিফিকেশন','Notifications')
+ +item('settings','⚙️','Settings','Settings')
+ +item('admin','🛡️','Admin DEMO','Admin DEMO')
+ +`<div class="dr-card"><small>● ${L('সুযোগ Alert','OPPORTUNITY ALERT')}</small><b>${L('Deadline কাছাকাছি এমন সুযোগ মিস করবেন না','Never miss a nearby deadline')}</b><p>${alertsN?L(alertsN+'টি সুযোগের deadline ৯০ দিনের মধ্যে। Alert চালু রাখলে এখানেই দেখতে পাবেন।',alertsN+' opportunities have deadlines within 90 days.'):L('পছন্দের scholarship/job-এ Alert দিন, deadline কাছে এলে জানতে পারবেন।','Set alerts on scholarships/jobs you like.')}</p><button onclick="go('alerts')">🔔 ${L('Alert দেখুন','View alerts')} ›</button></div>`
+ +`<div class="dr-lang"><span style="font-size:24px">🌐</span><b>${L('ভাষা','Language')}<br>Language</b><button onclick="toggleLang()">${bn()?'🇧🇩 বাংলা ▾':'🇬🇧 English ▾'}</button></div>`
+ +(acc?`<button class="dr-sign" onclick="logoutDemo()">↪ ${L('সাইন আউট','Sign out')}</button>`
+      :`<button class="dr-sign" onclick="loginMode='login';go('login')">↪ Login / Sign up</button>`);
+}
 function go(v){view=v;try{history.replaceState(null,'','#'+v)}catch(e){}shown=30;$('#drawer').classList.remove('open');render();window.scrollTo({top:0,behavior:'smooth'})}
 function toggleLang(){lang=bn()?'en':'bn';save('se_lang',lang);render()}
 function render(){
  $('#hero').innerHTML=view==='home'?heroHTML():'';
  $('#hero').style.display=view==='home'?'':'none';
  $('#topnav').innerHTML=NAV.map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]} ${L(n[2],n[3])}</button>`).join('');
- $('#drawer').innerHTML=`<b style="font-size:18px">🎓 STUDY ERA</b><p class="meta">Learn • Grow • Achieve</p>`+
-  NAV.map(n=>`<button onclick="go('${n[0]}')">${n[1]} ${L(n[2],n[3])}</button>`).join('')+
-  MODS.map(m=>`<button onclick="go('${m[0]}')">${m[1]} ${m[3]}</button>`).join('')+
-  `<button onclick="go('settings')">⚙️ Settings</button><button onclick="go('alerts')">🔔 Notification Centre</button><button onclick="go('admin')">🛡️ Admin DEMO</button>`;
+ $('#drawer').innerHTML=drawerHTML();
  $('#bottomnav').innerHTML=[['home','🏠','হোম','Home'],['explore','🧭','Explore','Explore'],['dashboard','❤️','Saved','Saved'],['ai','🤖','AI','AI'],['rec','⭐','আপনার জন্য','For You'],['tools','🛠️','Tools','Tools']]
   .map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')"><span class="bi">${n[1]}</span>${L(n[2],n[3])}</button>`).join('');
  $('#langBtn').textContent=bn()?'EN':'বাংলা';
  applyTheme();
  $('#loginBtn').textContent=profile.account?('👤 '+(profile.account.name||'Account').split(' ')[0]):'Login';
+ {const nb=$('#notifBadge');if(nb){const n=deadlineAlerts().length;nb.textContent=n>9?'9+':n;nb.classList.toggle('hidden',!n);$('#notifBtn').title=L('নোটিফিকেশন','Notifications')+(n?' · '+n+' '+L('টি deadline কাছাকাছি','deadlines near'):'')}}
  let html='';
  if(view==='home')html=homeHTML();
  else if(view==='explore')html=exploreHTML('🧭 Explore',L('সব সুযোগ এক জায়গায় — ফিল্টার দিয়ে খুঁজুন।','All opportunities — use filters.'));
