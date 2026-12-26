@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://careerbd.onrender.com/sitemap.xml
 Sitemap: https://scholarshipbd.onrender.com/sitemap.xml
+Sitemap: https://jobbd.onrender.com/sitemap.xml
+Sitemap: https://govtjobbd.onrender.com/sitemap.xml
+Sitemap: https://unbd.onrender.com/sitemap.xml
+Sitemap: https://remotejobbd.onrender.com/sitemap.xml

@@ -1,0 +1,21 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Career BD — Private Admin</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 14px}input,textarea,select,button{width:100%;padding:10px;margin:5px 0;box-sizing:border-box}button{background:#0a1633;color:#fff;border:0;border-radius:8px}.item{border:1px solid #ccc;border-radius:8px;padding:10px;margin:8px 0}</style></head>
+<body><h2>🛡️ Career BD Private Admin</h2><p>শুধু owner-এর জন্য। Admin token server-এর ADMIN_TOKEN; token এই tab-এর session-এই থাকে।</p>
+<input id="tok" type="password" placeholder="Admin token"><button onclick="sessionStorage.t=tok.value;load()">Login / Load</button>
+<h3>📢 Notice</h3><input id="ntext" placeholder="Notice text"><button onclick="add('notices',{text:ntext.value})">Publish notice</button>
+<h3>➕ Entry (official https link আবশ্যক)</h3><input id="etitle" placeholder="Title *"><input id="eurl" placeholder="Official URL https://… *">
+<select id="ecat"><option>scholarship</option><option>govt</option><option>private</option><option>remote</option></select>
+<textarea id="edesc" placeholder="বিবরণ / guideline"></textarea>
+<button onclick="add('entries',{n:etitle.value,bn:etitle.value,url:eurl.value,cat:ecat.value,desc:edesc.value,c:'বাংলাদেশ',f:'📌',lv:[],bd:true})">Publish entry</button>
+<p id="msg"></p><div id="list"></div>
+<script>
+const H=()=>({Authorization:'Bearer '+(sessionStorage.t||''),'Content-Type':'application/json'});
+async function load(){let h='';for(const k of['notices','entries']){const r=await fetch('/api/admin/'+k,{headers:H()});
+ if(!r.ok){msg.textContent='⚠️ '+(await r.text());return}const items=await r.json();
+ h+='<h3>'+k+' ('+items.length+')</h3>'+items.map(x=>'<div class=item><b>'+String(x.text||x.n||'').replace(/</g,'&lt;')+'</b> '+(x.published===false?'(draft)':'')+
+ '<button onclick="del(\''+k+'\',\''+x.id+'\')">Delete</button></div>').join('')}list.innerHTML=h;msg.textContent='✅ Loaded'}
+async function add(k,obj){const r=await fetch('/api/admin/'+k,{method:'POST',headers:H(),body:JSON.stringify(obj)});
+ msg.textContent=r.ok?'✅ Published — website-এ দেখাবে':'⚠️ '+(await r.text());load()}
+async function del(k,id){await fetch('/api/admin/'+k+'/'+encodeURIComponent(id),{method:'DELETE',headers:H()});load()}
+</script></body></html>
