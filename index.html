@@ -2305,7 +2305,7 @@ sb.auth.getSession().then(function(r){apply(r.data.session)});
 sb.auth.onAuthStateChange(function(e,session){apply(session)});
 window.socialLogin=function(provider){sb.auth.signInWithOAuth({provider:provider,options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r.error)alert(r.error.message)})};
 var oldLogout=window.logoutLocal;window.logoutLocal=function(){sb.auth.signOut();if(oldLogout)oldLogout()};
-function enable(){[['googleLoginBtn','Google'],['facebookLoginBtn','Facebook']].forEach(function(x){var b=document.getElementById(x[0]);if(b){b.disabled=false;b.style.opacity='1';b.style.cursor='pointer';b.innerHTML=b.innerHTML.replace(/ — [^<]*/,' — '+x[1]+' দিয়ে চালিয়ে যান')}})}
+function enable(){[['googleLoginBtn','Google']].forEach(function(x){var b=document.getElementById(x[0]);if(b){b.disabled=false;b.style.opacity='1';b.style.cursor='pointer';b.innerHTML=b.innerHTML.replace(/ — [^<]*/,' — '+x[1]+' দিয়ে চালিয়ে যান')}})}
 new MutationObserver(enable).observe(document.body,{childList:true,subtree:true});enable();};
 document.head.appendChild(sc)})();
 </script>
