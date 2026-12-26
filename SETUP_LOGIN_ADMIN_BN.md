@@ -24,6 +24,14 @@
 
 ## 3) Search Console / Bing (indexing)
 - Verification file `google85a60067c9f4b7ec.html` + Bing meta/file live আছে।
-- search.google.com/search-console (atikul3673@gmail.com): careerbd + scholarshipbd property → Verify → Sitemaps → `sitemap.xml` submit। বাকি ৪টি property যোগ করে একইভাবে।
-- bing.com/webmasters: একইভাবে verify + sitemap submit।
+- search.google.com/search-console (atikul3673@gmail.com): প্রতি property-তে শুধু নিজের domain-এর sitemap submit করুন (shared repo বলে একই `sitemap.xml` সব domain-এ যায়; ওতে অন্য domain-এর URL থাকলে cross-domain error আসে):
+  - careerbd.onrender.com → `sitemap-careerbd.xml` (বা `sitemap.xml`, দুটোতেই শুধু careerbd)
+  - scholarshipbd.onrender.com → `sitemap-scholarshipbd.xml`
+  - jobbd.onrender.com → `sitemap-jobbd.xml`
+  - govtjobbd.onrender.com → `sitemap-govtjobbd.xml`
+  - unbd.onrender.com → `sitemap-unbd.xml`
+  - remotejobbd.onrender.com → `sitemap-remotejobbd.xml`
+- আগে cross-domain error দেখানো পুরনো `sitemap.xml` submission থাকলে সেটা remove করে উপরের নিজের file submit করুন।
+- bing.com/webmasters: একইভাবে verify + নিজের domain-এর sitemap file submit।
+- (ঐচ্ছিক) Render Dashboard-এ প্রতি static site-এ Rewrite rule `/sitemap.xml` → `/sitemap-<নিজের-domain>.xml` দিলে `sitemap.xml` URL-টাই per-domain হবে; তবে repo-তে `sitemap.xml` file থাকলে Render rewrite apply করে না, তাই file সরানো ছাড়া এটা কাজ করবে না — উপরের named file submit-ই নিরাপদ পথ।
 - Index হতে দিন–সপ্তাহ লাগতে পারে; নাম search-এ আসা guaranteed নয়। Chrome-এ সরাসরি URL খুললে আসে, Google search-এ আসতে indexing লাগে — দুটো আলাদা।

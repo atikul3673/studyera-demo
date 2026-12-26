@@ -1,9 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://careerbd.onrender.com/sitemap.xml
-Sitemap: https://scholarshipbd.onrender.com/sitemap.xml
-Sitemap: https://jobbd.onrender.com/sitemap.xml
-Sitemap: https://govtjobbd.onrender.com/sitemap.xml
-Sitemap: https://unbd.onrender.com/sitemap.xml
-Sitemap: https://remotejobbd.onrender.com/sitemap.xml
+# Shared static repo: this robots.txt is identical on all 6 domains, so no
+# Sitemap: line is listed here (an absolute cross-domain line caused Search
+# Console cross-domain sitemap errors). Submit per-domain sitemaps manually:
+# careerbd -> sitemap-careerbd.xml (or sitemap.xml), scholarshipbd ->
+# sitemap-scholarshipbd.xml, jobbd -> sitemap-jobbd.xml, govtjobbd ->
+# sitemap-govtjobbd.xml, unbd -> sitemap-unbd.xml, remotejobbd ->
+# sitemap-remotejobbd.xml. Each file contains only its own domain URL.
