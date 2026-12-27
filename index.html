@@ -1512,12 +1512,12 @@ function govtHTML(key){const g=GOVT.find(x=>x[0]===key)||GOVT[0];const db=BD_GOV
  <h2 class="sec">${g[1]} ${L(g[2],g[3])}</h2><p class="sub">${g[6]}</p>
  <div class="panel"><h3>📋 ${L('সার্কুলার যাচাইয়ের বিবরণ','Circular Check Details')}</h3>
  <table>
- <tr><th>${L('পদ','Post')}</th><td>${esc(db.post||verifyTxt)}</td></tr>
- <tr><th>${L('শূন্য পদ','Vacancy')}</th><td>${esc(db.vacancy||verifyTxt)}</td></tr>
- <tr><th>${L('বেতন','Salary')}</th><td>${esc(db.salary||verifyTxt)}</td></tr>
+ <tr><th>${L('পদ','Post')}</th><td>${esc(db.post||(circ?circ.post:verifyTxt))}</td></tr>
+ <tr><th>${L('শূন্য পদ','Vacancy')}</th><td>${esc(db.vacancy||(circ?circ.vacancy:verifyTxt))}</td></tr>
+ <tr><th>${L('বেতন','Salary')}</th><td>${esc(db.salary||(circ?circ.salary:verifyTxt))}</td></tr>
  <tr><th>${L('যোগ্যতা / শিক্ষা','Eligibility / Education')}</th><td>${esc(circ?circ.edu:'—')}</td></tr>
  <tr><th>${L('বয়স','Age')}</th><td>${esc(circ?circ.age:'—')}</td></tr>
- <tr><th>Deadline</th><td>${esc(db.deadline||verifyTxt)}</td></tr>
+ <tr><th>Deadline</th><td><b>${esc(db.deadline||(circ?circ.deadline:verifyTxt))}</b></td></tr>
  <tr><th>🔎 ${L('তথ্যের উৎস','Source')}</th><td><b>${esc(db.sourceName)}</b><br><a href="${esc(db.sourceUrl)}" target="_blank" rel="noopener">${esc(db.sourceUrl)}</a>${db.verifiedDate?'<br>'+L('যাচাই','Verified')+': '+esc(db.verifiedDate):''}</td></tr>
  <tr><th>${L('ফি সতর্কতা','Fee warning')}</th><td>⚠️ ${L('শুধু অফিসিয়াল পোর্টালে উল্লেখিত ফি/Teletalk SMS পদ্ধতিতে দিন। ব্যক্তিগত বিকাশ/নগদ নম্বরে টাকা পাঠাবেন না।','Pay only the official fee via the stated portal/Teletalk method. Never send money to personal bKash/Nagad numbers.')}</td></tr>
  <tr><th>${L('ডকুমেন্ট','Documents')}</th><td>${L('ছবি, স্বাক্ষর, NID, সার্টিফিকেট/ট্রান্সক্রিপ্ট — সার্কুলার অনুযায়ী','Photo, signature, NID, certificates/transcripts — per circular')}</td></tr>
